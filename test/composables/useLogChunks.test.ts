@@ -121,6 +121,77 @@ describe("useLogChunks", () => {
     });
   });
 
+  describe("run numbers", () => {
+    it("exposes every run number reported with the latest logs", async () => {
+      testServer.use(
+        http.get(`/logs/${ANALYSIS_ID}`, () =>
+          HttpResponse.json({
+            analysis_id: ANALYSIS_ID,
+            run_number: 2,
+            run_numbers: [0, 1, 2],
+            nginx_logs: [],
+            analysis_logs: [],
+          }),
+        ),
+      );
+      const chunks = useLogChunks(ANALYSIS_ID);
+      await chunks.initialize();
+      expect(chunks.runNumbers.value).toEqual([0, 1, 2]);
+    });
+
+    it("falls back to no run numbers when the API does not report them", async () => {
+      setupLogsHandler(ANALYSIS_ID, 5);
+      const chunks = useLogChunks(ANALYSIS_ID);
+      await chunks.initialize();
+      expect(chunks.runNumbers.value).toEqual([]);
+    });
+  });
+
+  describe("specific run", () => {
+    it("fetches one bounded chunk of the requested run from the history endpoint", async () => {
+      const queries: URLSearchParams[] = [];
+      testServer.use(
+        http.get(`/history/${ANALYSIS_ID}`, ({ request }) => {
+          queries.push(new URL(request.url, "http://localhost").searchParams);
+          return HttpResponse.json({
+            analysis_id: ANALYSIS_ID,
+            runs: [
+              {
+                run_number: 3,
+                nginx_logs: [makePodLog("old-nginx")],
+                analysis_logs: [makePodLog("old-analysis")],
+              },
+            ],
+          });
+        }),
+      );
+
+      const chunks = useLogChunks(ANALYSIS_ID, 3);
+      await chunks.initialize();
+
+      expect(queries).toHaveLength(1);
+      expect(queries[0]!.get("run_number")).toBe("3");
+      expect(queries[0]!.get("limit")).toBe("300");
+      expect(chunks.runNumber.value).toBe(3);
+      expect(chunks.nginxLines.value[0]!.content).toBe("old-nginx");
+      expect(chunks.analysisLines.value[0]!.content).toBe("old-analysis");
+    });
+
+    it("initializes with no lines when the requested run has no logs", async () => {
+      testServer.use(
+        http.get(`/history/${ANALYSIS_ID}`, () =>
+          HttpResponse.json({ analysis_id: ANALYSIS_ID, runs: [] }),
+        ),
+      );
+
+      const chunks = useLogChunks(ANALYSIS_ID, 3);
+      await chunks.initialize();
+
+      expect(chunks.initialized.value).toBe(true);
+      expect(chunks.analysisLines.value).toEqual([]);
+    });
+  });
+
   describe("loadOlderChunk", () => {
     it("prepends older chunk before existing lines", async () => {
       let callCount = 0;

@@ -1,6 +1,10 @@
 import { ref } from "vue";
 import { useNuxtApp } from "nuxt/app";
-import type { AnalysisLogsResponse, PodLog } from "~/services/Api";
+import type {
+  AnalysisLogHistoryResponse,
+  AnalysisLogsResponse,
+  PodLog,
+} from "~/services/Api";
 import type { FlatLogLine } from "~/types/logs";
 import { flattenLogs } from "~/utils/flatten-logs";
 
@@ -14,7 +18,11 @@ function oldestTimestampOf(a: PodLog[], b: PodLog[]): string | null {
   return candidates.reduce((min, t) => (t < min ? t : min));
 }
 
-export function useLogChunks(analysisId: string) {
+/**
+ * Loads the logs of one analysis run in chunks, newest first.
+ * Without a run number the latest run is used.
+ */
+export function useLogChunks(analysisId: string, run?: number) {
   const nginxLines = ref<FlatLogLine[]>([]);
   const analysisLines = ref<FlatLogLine[]>([]);
   const oldestTimestamp = ref<string | null>(null);
@@ -23,19 +31,40 @@ export function useLogChunks(analysisId: string) {
   const initialized = ref(false);
   const httpError = ref<number | null>(null);
   const runNumber = ref<number | null>(null);
+  const runNumbers = ref<number[]>([]);
+
+  function onFetchError(err: { statusCode?: number; status?: number }) {
+    httpError.value = err?.statusCode ?? err?.status ?? null;
+    return undefined;
+  }
 
   async function fetchChunk(query: {
     end_date?: string;
   }): Promise<AnalysisLogsResponse | undefined> {
-    return useNuxtApp()
-      .$hubApi<AnalysisLogsResponse>(`/logs/${analysisId}`, {
+    if (run === undefined) {
+      return useNuxtApp()
+        .$hubApi<AnalysisLogsResponse>(`/logs/${analysisId}`, {
+          method: "GET",
+          query: { limit: CHUNK_SIZE, ...query },
+        })
+        .catch(onFetchError);
+    }
+
+    const history = await useNuxtApp()
+      .$hubApi<AnalysisLogHistoryResponse>(`/history/${analysisId}`, {
         method: "GET",
-        query: { limit: CHUNK_SIZE, ...query },
+        query: { limit: CHUNK_SIZE, run_number: run, ...query },
       })
-      .catch((err) => {
-        httpError.value = err?.statusCode ?? err?.status ?? null;
-        return undefined;
-      });
+      .catch(onFetchError);
+    if (!history) return undefined;
+
+    const runLogs = history.runs.find((r) => r.run_number === run);
+    return {
+      analysis_id: history.analysis_id,
+      run_number: run,
+      nginx_logs: runLogs?.nginx_logs ?? [],
+      analysis_logs: runLogs?.analysis_logs ?? [],
+    };
   }
 
   async function initialize(): Promise<void> {
@@ -56,6 +85,7 @@ export function useLogChunks(analysisId: string) {
           result.analysis_logs.length === CHUNK_SIZE;
         initialized.value = true;
         runNumber.value = result.run_number;
+        runNumbers.value = result.run_numbers ?? [];
       }
     } finally {
       isLoading.value = false;
@@ -84,7 +114,10 @@ export function useLogChunks(analysisId: string) {
           ...flattenLogs(dedupedAnalysis),
           ...analysisLines.value,
         ];
-        oldestTimestamp.value = oldestTimestampOf(dedupedNginx, dedupedAnalysis);
+        oldestTimestamp.value = oldestTimestampOf(
+          dedupedNginx,
+          dedupedAnalysis,
+        );
       }
     } finally {
       isLoading.value = false;
@@ -108,6 +141,7 @@ export function useLogChunks(analysisId: string) {
     initialized.value = false;
     httpError.value = null;
     runNumber.value = null;
+    runNumbers.value = [];
   }
 
   return {
@@ -119,6 +153,7 @@ export function useLogChunks(analysisId: string) {
     initialized,
     httpError,
     runNumber,
+    runNumbers,
     initialize,
     loadOlderChunk,
     appendPolled,

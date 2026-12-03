@@ -41,6 +41,7 @@ function makeLogChunksMock(overrides: Record<string, unknown> = {}) {
     initialized: ref(true),
     httpError: ref(null),
     runNumber: ref(1),
+    runNumbers: ref([1]),
     initialize: vi.fn().mockResolvedValue(undefined),
     loadOlderChunk: vi.fn().mockResolvedValue(undefined),
     appendPolled: vi.fn(),
@@ -93,6 +94,68 @@ describe("ContainerLogs.vue", () => {
     expect(wrapper.find("#refreshBtn").attributes("data-p-disabled")).toBe(
       "false",
     );
+  });
+
+  test("Previous runs are listed without downloading their logs", async () => {
+    let historyRequests = 0;
+    testServer.use(
+      http.get(`/history/${fakeAnalysisId}`, () => {
+        historyRequests++;
+        return HttpResponse.json({ analysis_id: fakeAnalysisId, runs: [] });
+      }),
+    );
+    vi.mocked(useLogChunks).mockClear();
+    vi.mocked(useLogChunks).mockReturnValue(
+      makeLogChunksMock({ runNumber: ref(2), runNumbers: ref([0, 1, 2]) }),
+    );
+
+    wrapper = mount(LogTestComponent, {
+      global: { stubs: { VirtualScroller: VirtualScrollerStub } },
+    });
+    await flushPromises();
+
+    const legends = wrapper
+      .findAll(".previous-logs-card .p-fieldset-legend-label")
+      .map((legend) => legend.text());
+    expect(legends).toEqual(["Run 1", "Run 0"]);
+    expect(historyRequests).toBe(0);
+    expect(useLogChunks).toHaveBeenCalledTimes(1);
+  });
+
+  test("Expanding a previous run loads only that run", async () => {
+    const currentRun = makeLogChunksMock({
+      runNumber: ref(2),
+      runNumbers: ref([0, 1, 2]),
+    });
+    const previousRun = makeLogChunksMock({
+      runNumber: ref(1),
+      analysisLines: ref([
+        {
+          content: "Output of the first run",
+          level: "INFO",
+          timestamp: "2025-01-01T00:00:00Z",
+          isStacktrace: false,
+        },
+      ]),
+    });
+    vi.mocked(useLogChunks).mockImplementation((_id, runNumber) =>
+      runNumber === undefined ? currentRun : previousRun,
+    );
+
+    wrapper = mount(LogTestComponent, {
+      global: { stubs: { VirtualScroller: VirtualScrollerStub } },
+    });
+    await flushPromises();
+    expect(wrapper.text()).not.toContain("Output of the first run");
+
+    await wrapper
+      .find(".previous-logs-card .p-fieldset-toggle-button")
+      .trigger("click");
+    await flushPromises();
+
+    expect(useLogChunks).toHaveBeenLastCalledWith(fakeAnalysisId, 1);
+    expect(previousRun.initialize).toHaveBeenCalledTimes(1);
+    expect(wrapper.text()).toContain("Output of the first run");
   });
 
   test("Empty analysis logs", async () => {
