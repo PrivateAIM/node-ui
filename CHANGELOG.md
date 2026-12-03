@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.2](https://github.com/PrivateAIM/node-ui/compare/v1.2.1...v1.2.2) (2026-12-03)
+
+
+### Bug Fixes
+
+* **logs:** only fetch historical logfs if panel opened ([397a624](https://github.com/PrivateAIM/node-ui/commit/397a62490a256737ffe39ada45ed90a28721d57a))
+
 ## [1.2.1](https://github.com/PrivateAIM/node-ui/compare/v1.2.0...v1.2.1) (2026-10-30)
 
 
