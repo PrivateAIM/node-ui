@@ -15,7 +15,6 @@
  * Service tags
  */
 export enum ServiceTag {
-  Auth = "Auth",
   Autostart = "Autostart",
   KongCleanup = "Kong Cleanup",
   Logs = "Logs",
@@ -123,7 +122,6 @@ export enum CleanUpType {
   Services = "services",
   Mb = "mb",
   Rs = "rs",
-  Keycloak = "keycloak",
   Zombies = "zombies",
 }
 
@@ -274,7 +272,7 @@ export interface Analysis {
 
 /**
  * AnalysisLogHistoryResponse
- * Logs for all runs of an analysis.
+ * Logs for the runs of an analysis.
  */
 export interface AnalysisLogHistoryResponse {
   /**
@@ -298,6 +296,11 @@ export interface AnalysisLogsResponse {
   analysis_id: string;
   /** Run Number */
   run_number: number;
+  /**
+   * Run Numbers
+   * @default []
+   */
+  run_numbers?: number[];
   /** Nginx Logs */
   nginx_logs: PodLog[];
   /** Analysis Logs */
@@ -414,20 +417,6 @@ export interface AutostartSettings {
    * @default {}
    */
   projects?: Record<string, boolean>;
-}
-
-/** Body_get_token_token_post */
-export interface BodyGetTokenTokenPost {
-  /**
-   * Username
-   * IDP username
-   */
-  username: string;
-  /**
-   * Password
-   * IDP password
-   */
-  password: string;
 }
 
 /** Body_kong_initialize_kong_initialize_post */
@@ -909,11 +898,14 @@ export interface LogQLQueryRequest {
   query: string;
   /**
    * Limit
+   * @min 1
+   * @max 10000
    * @default 50
    */
   limit?: number;
   /**
    * Offset
+   * @min 0
    * @default 0
    */
   offset?: number;
@@ -1833,23 +1825,6 @@ export interface ServiceRequest {
 export type StatusOnlyResponse = Partial<Record<any, PodStatus | null>>;
 
 /**
- * Token
- * IDP token model.
- */
-export interface Token {
-  /** Access Token */
-  access_token: string;
-  /** Token Type */
-  token_type: string;
-  /** Expires In */
-  expires_in: number;
-  /** Refresh Token */
-  refresh_token?: string | null;
-  /** Refresh Expires In */
-  refresh_expires_in?: number | null;
-}
-
-/**
  * UserSettings
  * Node configuration settings set by the user.
  */
@@ -2329,7 +2304,7 @@ export class Api<
       }),
 
     /**
-     * @description Delete specific types of resources. Should be a comma separated combination of the following entries: 'all', 'analyzes', 'services', 'mb', 'rs', 'keycloak'
+     * @description Delete specific types of resources. Should be a comma separated combination of the following entries: 'all', 'analyzes', 'services', 'mb', 'rs'
      *
      * @tags PodOrc
      * @name PodorcCleanupPoCleanupCleanupTypeDelete
@@ -2928,28 +2903,6 @@ export class Api<
         ...params,
       }),
   };
-  token = {
-    /**
-     * @description Get a JWT from the IDP by passing a valid username and password. This token can then be used to authenticate yourself with this API. If no client ID/secret is provided, it will be autofilled using the hub adapter.
-     *
-     * @tags Auth
-     * @name GetTokenTokenPost
-     * @summary Get a token from the IDP
-     * @request POST:/token
-     */
-    getTokenTokenPost: (
-      data: BodyGetTokenTokenPost,
-      params: RequestParams = {},
-    ) =>
-      this.request<Token, void | HTTPValidationError>({
-        path: `/token`,
-        method: "POST",
-        body: data,
-        type: ContentType.UrlEncoded,
-        format: "json",
-        ...params,
-      }),
-  };
   events = {
     /**
      * @description Retrieve a selection of logged events.
@@ -3066,15 +3019,19 @@ export class Api<
         end_date?: string | null;
         /**
          * Limit
-         * Maximum number of log lines to return per container
+         * Maximum number of log lines to return per container, newest first
+         * @min 1
+         * @max 5000
+         * @default 1000
          */
-        limit?: number | null;
+        limit?: number;
         /**
          * Offset
          * Number of log lines to skip per container
+         * @min 0
          * @default 0
          */
-        offset?: number | null;
+        offset?: number;
       },
       params: RequestParams = {},
     ) =>
@@ -3112,7 +3069,7 @@ export class Api<
   };
   history = {
     /**
-     * @description Get logs for all runs of an analysis, sorted by run number ascending.
+     * @description Get logs for the runs of an analysis, sorted by run number ascending.
      *
      * @tags Logs
      * @name LogsAnalysisHistoryGetHistoryAnalysisIdGet
@@ -3135,15 +3092,24 @@ export class Api<
         end_date?: string | null;
         /**
          * Limit
-         * Maximum number of log lines to return per container
+         * Maximum number of log lines to return per container, newest first
+         * @min 1
+         * @max 5000
+         * @default 1000
          */
-        limit?: number | null;
+        limit?: number;
         /**
          * Offset
          * Number of log lines to skip per container
+         * @min 0
          * @default 0
          */
         offset?: number;
+        /**
+         * Run Number
+         * Only return the logs of this run
+         */
+        run_number?: number | null;
       },
       params: RequestParams = {},
     ) =>

@@ -1,28 +1,16 @@
 <script lang="ts" setup>
 import { useIntervalFn } from "@vueuse/core";
+import PreviousRunLogs from "~/components/analysis/logs/PreviousRunLogs.vue";
 import { useLogChunks } from "~/composables/useLogChunks";
-import type { FlatLogLine } from "~/types/logs";
-import { flattenLogs } from "~/utils/flatten-logs";
 import { useNuxtApp } from "nuxt/app";
-import type {
-  AnalysisLogHistoryResponse,
-  AnalysisLogsResponse,
-  AnalysisNode,
-} from "~/services/Api";
+import type { AnalysisLogsResponse, AnalysisNode } from "~/services/Api";
 import { ProcessStatus } from "~/types/analysis";
-
-type FlatRunLogs = {
-  run_number: number;
-  nginxLines: FlatLogLine[];
-  analysisLines: FlatLogLine[];
-};
 
 const props = defineProps<{
   analysisId: string;
   analysisNodeId?: string;
 }>();
 const { analysisId, analysisNodeId } = props;
-const prevLogs = ref<FlatRunLogs[]>([]);
 const analysis = ref<AnalysisNode | null>(null);
 
 const logChunks = useLogChunks(analysisId);
@@ -48,7 +36,20 @@ if (logChunks.httpError.value === 403) {
         : new Date().toISOString();
   }
 
-  await Promise.all([gatherPreviousLogs(), fetchAnalysis()]);
+  await fetchAnalysis();
+}
+
+const previousRuns = computed(() =>
+  logChunks.runNumbers.value
+    .filter((run) => run !== logChunks.runNumber.value)
+    .sort((a, b) => b - a),
+);
+
+// Each run's logs are only requested once its panel has been opened
+const openedRuns = ref(new Set<number>());
+
+function onRunToggle(run: number, collapsed: boolean) {
+  if (!collapsed) openedRuns.value.add(run);
 }
 
 async function fetchAnalysis() {
@@ -61,28 +62,6 @@ async function fetchAnalysis() {
     .catch(() => undefined)) as AnalysisNode | undefined;
   if (result) {
     analysis.value = result;
-  }
-}
-
-async function gatherPreviousLogs() {
-  const historyResp = (await useNuxtApp()
-    .$hubApi(`/history/${analysisId}`, {
-      method: "GET",
-    })
-    .catch(() => undefined)) as AnalysisLogHistoryResponse | undefined;
-
-  if (historyResp?.runs) {
-    const currentRunNumber = logChunks.runNumber.value;
-    prevLogs.value = [...historyResp.runs]
-      .filter(
-        (r) => currentRunNumber === null || r.run_number !== currentRunNumber,
-      )
-      .sort((a, b) => b.run_number - a.run_number)
-      .map((r) => ({
-        run_number: r.run_number,
-        nginxLines: flattenLogs(r.nginx_logs),
-        analysisLines: flattenLogs(r.analysis_logs),
-      }));
   }
 }
 
@@ -115,12 +94,6 @@ async function refreshLogs() {
         : fetchTime;
   }
 }
-
-const previousRunsList = computed(() =>
-  !logChunks.initialized.value && prevLogs.value.length > 0
-    ? prevLogs.value.slice(1)
-    : prevLogs.value,
-);
 
 function onRefreshToggle() {
   // eslint-disable-next-line @typescript-eslint/no-unused-expressions
@@ -168,19 +141,7 @@ function onRefreshToggle() {
     </template>
     <template #content>
       <div class="log-container current-logs-card">
-        <div
-          v-if="!logChunks.initialized.value && prevLogs.length > 0"
-          class="log-card-failed"
-        >
-          <AnalysisLogCardContent
-            :nginxLines="prevLogs[0]!.nginxLines"
-            :analysisLines="prevLogs[0]!.analysisLines"
-            :showTimestamps="showTimestamps"
-            :showDebug="showDebug"
-          />
-        </div>
         <AnalysisLogCardContent
-          v-else
           :nginxLines="logChunks.nginxLines.value"
           :analysisLines="logChunks.analysisLines.value"
           :showTimestamps="showTimestamps"
@@ -195,17 +156,21 @@ function onRefreshToggle() {
       </div>
       <div class="log-container previous-logs-collection-card">
         <Fieldset :toggleable="true" legend="All Previous Runs">
-          <div v-if="previousRunsList.length > 0" class="previous-logs-card">
+          <div v-if="previousRuns.length > 0" class="previous-logs-card">
             <Fieldset
-              v-for="run in previousRunsList"
-              :key="run.run_number"
+              v-for="run in previousRuns"
+              :key="run"
               :collapsed="true"
-              :legend="`Run ${run.run_number}`"
+              :legend="`Run ${run}`"
               :toggleable="true"
+              @update:collapsed="
+                (collapsed: boolean) => onRunToggle(run, collapsed)
+              "
             >
-              <AnalysisLogCardContent
-                :nginxLines="run.nginxLines"
-                :analysisLines="run.analysisLines"
+              <PreviousRunLogs
+                v-if="openedRuns.has(run)"
+                :analysisId="analysisId"
+                :runNumber="run"
                 :showTimestamps="showTimestamps"
                 :showDebug="showDebug"
               />

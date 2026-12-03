@@ -14,12 +14,7 @@
     },
     "version": "0.1.0"
   },
-  "servers": [
-    {
-      "url": "http://localhost:5000",
-      "description": "api"
-    }
-  ],
+  "servers": [{ "url": "http://localhost:5000", "description": "api" }],
   "paths": {
     "/po": {
       "post": {
@@ -42,31 +37,21 @@
             "description": "Successful Response",
             "content": {
               "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/StatusOnlyResponse"
-                }
+                "schema": { "$ref": "#/components/schemas/StatusOnlyResponse" }
               }
             }
           },
-          "404": {
-            "description": "Not found"
-          },
+          "404": { "description": "Not found" },
           "422": {
             "description": "Validation Error",
             "content": {
               "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
               }
             }
           }
         },
-        "security": [
-          {
-            "JWT": []
-          }
-        ]
+        "security": [{ "JWT": [] }]
       }
     },
     "/po/status": {
@@ -80,21 +65,13 @@
             "description": "Successful Response",
             "content": {
               "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PodProgressResponse"
-                }
+                "schema": { "$ref": "#/components/schemas/PodProgressResponse" }
               }
             }
           },
-          "404": {
-            "description": "Not found"
-          }
+          "404": { "description": "Not found" }
         },
-        "security": [
-          {
-            "JWT": []
-          }
-        ]
+        "security": [{ "JWT": [] }]
       }
     },
     "/po/status/{analysis_id}": {
@@ -103,11 +80,7 @@
         "summary": "Podorc.Status.Get",
         "description": "Get a specific analysis pod run status.",
         "operationId": "podorc_status_get_po_status__analysis_id__get",
-        "security": [
-          {
-            "JWT": []
-          }
-        ],
+        "security": [{ "JWT": [] }],
         "parameters": [
           {
             "name": "analysis_id",
@@ -115,13 +88,8 @@
             "required": true,
             "schema": {
               "anyOf": [
-                {
-                  "type": "string",
-                  "format": "uuid"
-                },
-                {
-                  "type": "null"
-                }
+                { "type": "string", "format": "uuid" },
+                { "type": "null" }
               ],
               "description": "UUID of the analysis.",
               "title": "Analysis Id"
@@ -134,22 +102,16 @@
             "description": "Successful Response",
             "content": {
               "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PodProgressResponse"
-                }
+                "schema": { "$ref": "#/components/schemas/PodProgressResponse" }
               }
             }
           },
-          "404": {
-            "description": "Not found"
-          },
+          "404": { "description": "Not found" },
           "422": {
             "description": "Validation Error",
             "content": {
               "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
               }
             }
           }
@@ -167,21 +129,13 @@
             "description": "Successful Response",
             "content": {
               "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PodResponse"
-                }
+                "schema": { "$ref": "#/components/schemas/PodResponse" }
               }
             }
           },
-          "404": {
-            "description": "Not found"
-          }
+          "404": { "description": "Not found" }
         },
-        "security": [
-          {
-            "JWT": []
-          }
-        ]
+        "security": [{ "JWT": [] }]
       }
     },
     "/po/pods/{analysis_id}": {
@@ -190,11 +144,7 @@
         "summary": "Podorc.Pods.Get",
         "description": "Get information on a specific running analysis pod in the k8s cluster.",
         "operationId": "podorc_pods_get_po_pods__analysis_id__get",
-        "security": [
-          {
-            "JWT": []
-          }
-        ],
+        "security": [{ "JWT": [] }],
         "parameters": [
           {
             "name": "analysis_id",
@@ -202,13 +152,8 @@
             "required": true,
             "schema": {
               "anyOf": [
-                {
-                  "type": "string",
-                  "format": "uuid"
-                },
-                {
-                  "type": "null"
-                }
+                { "type": "string", "format": "uuid" },
+                { "type": "null" }
               ],
               "description": "UUID of the analysis.",
               "title": "Analysis Id"
@@ -221,22 +166,16 @@
             "description": "Successful Response",
             "content": {
               "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PodResponse"
-                }
+                "schema": { "$ref": "#/components/schemas/PodResponse" }
               }
             }
           },
-          "404": {
-            "description": "Not found"
-          },
+          "404": { "description": "Not found" },
           "422": {
             "description": "Validation Error",
             "content": {
               "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
               }
             }
           }
@@ -254,21 +193,13 @@
             "description": "Successful Response",
             "content": {
               "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/StatusOnlyResponse"
-                }
+                "schema": { "$ref": "#/components/schemas/StatusOnlyResponse" }
               }
             }
           },
-          "404": {
-            "description": "Not found"
-          }
+          "404": { "description": "Not found" }
         },
-        "security": [
-          {
-            "JWT": []
-          }
-        ]
+        "security": [{ "JWT": [] }]
       }
     },
     "/po/stop/{analysis_id}": {
@@ -277,11 +208,7 @@
         "summary": "Podorc.Pods.Stop",
         "description": "Stop a specific analysis run.",
         "operationId": "podorc_pods_stop_po_stop__analysis_id__put",
-        "security": [
-          {
-            "JWT": []
-          }
-        ],
+        "security": [{ "JWT": [] }],
         "parameters": [
           {
             "name": "analysis_id",
@@ -289,13 +216,8 @@
             "required": true,
             "schema": {
               "anyOf": [
-                {
-                  "type": "string",
-                  "format": "uuid"
-                },
-                {
-                  "type": "null"
-                }
+                { "type": "string", "format": "uuid" },
+                { "type": "null" }
               ],
               "description": "UUID of the analysis.",
               "title": "Analysis Id"
@@ -308,22 +230,16 @@
             "description": "Successful Response",
             "content": {
               "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/StatusOnlyResponse"
-                }
+                "schema": { "$ref": "#/components/schemas/StatusOnlyResponse" }
               }
             }
           },
-          "404": {
-            "description": "Not found"
-          },
+          "404": { "description": "Not found" },
           "422": {
             "description": "Validation Error",
             "content": {
               "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
               }
             }
           }
@@ -341,21 +257,13 @@
             "description": "Successful Response",
             "content": {
               "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/StatusOnlyResponse"
-                }
+                "schema": { "$ref": "#/components/schemas/StatusOnlyResponse" }
               }
             }
           },
-          "404": {
-            "description": "Not found"
-          }
+          "404": { "description": "Not found" }
         },
-        "security": [
-          {
-            "JWT": []
-          }
-        ]
+        "security": [{ "JWT": [] }]
       }
     },
     "/po/delete/{analysis_id}": {
@@ -364,11 +272,7 @@
         "summary": "Podorc.Pods.Delete",
         "description": "Delete a specific analysis run.",
         "operationId": "podorc_pods_delete_po_delete__analysis_id__delete",
-        "security": [
-          {
-            "JWT": []
-          }
-        ],
+        "security": [{ "JWT": [] }],
         "parameters": [
           {
             "name": "analysis_id",
@@ -376,13 +280,8 @@
             "required": true,
             "schema": {
               "anyOf": [
-                {
-                  "type": "string",
-                  "format": "uuid"
-                },
-                {
-                  "type": "null"
-                }
+                { "type": "string", "format": "uuid" },
+                { "type": "null" }
               ],
               "description": "UUID of the analysis.",
               "title": "Analysis Id"
@@ -395,22 +294,16 @@
             "description": "Successful Response",
             "content": {
               "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/StatusOnlyResponse"
-                }
+                "schema": { "$ref": "#/components/schemas/StatusOnlyResponse" }
               }
             }
           },
-          "404": {
-            "description": "Not found"
-          },
+          "404": { "description": "Not found" },
           "422": {
             "description": "Validation Error",
             "content": {
               "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
               }
             }
           }
@@ -421,13 +314,9 @@
       "delete": {
         "tags": ["PodOrc"],
         "summary": "Podorc.Cleanup",
-        "description": "Delete specific types of resources.\n\nShould be a comma separated combination of the following entries:\n'all', 'analyzes', 'services', 'mb', 'rs', 'keycloak'",
+        "description": "Delete specific types of resources.\n\nShould be a comma separated combination of the following entries:\n'all', 'analyzes', 'services', 'mb', 'rs'",
         "operationId": "podorc_cleanup_po_cleanup__cleanup_type__delete",
-        "security": [
-          {
-            "JWT": []
-          }
-        ],
+        "security": [{ "JWT": [] }],
         "parameters": [
           {
             "name": "cleanup_type",
@@ -445,22 +334,16 @@
             "description": "Successful Response",
             "content": {
               "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/CleanupPodResponse"
-                }
+                "schema": { "$ref": "#/components/schemas/CleanupPodResponse" }
               }
             }
           },
-          "404": {
-            "description": "Not found"
-          },
+          "404": { "description": "Not found" },
           "422": {
             "description": "Validation Error",
             "content": {
               "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
               }
             }
           }
@@ -489,31 +372,21 @@
             "description": "Successful Response",
             "content": {
               "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/StatusOnlyResponse"
-                }
+                "schema": { "$ref": "#/components/schemas/StatusOnlyResponse" }
               }
             }
           },
-          "404": {
-            "description": "Not found"
-          },
+          "404": { "description": "Not found" },
           "422": {
             "description": "Validation Error",
             "content": {
               "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
               }
             }
           }
         },
-        "security": [
-          {
-            "JWT": []
-          }
-        ]
+        "security": [{ "JWT": [] }]
       }
     },
     "/analysis/terminate/{analysis_id}": {
@@ -522,11 +395,7 @@
         "summary": "Meta.Terminate",
         "description": "Perform the required checks to stop an analysis and delete it and its components.\n\nThis method will first delete the kong consumer and then send the delete command to the PO.",
         "operationId": "meta_terminate_analysis_terminate__analysis_id__delete",
-        "security": [
-          {
-            "JWT": []
-          }
-        ],
+        "security": [{ "JWT": [] }],
         "parameters": [
           {
             "name": "analysis_id",
@@ -534,13 +403,8 @@
             "required": true,
             "schema": {
               "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "string",
-                  "format": "uuid"
-                }
+                { "type": "string" },
+                { "type": "string", "format": "uuid" }
               ],
               "description": "Analysis UUID that should be terminated",
               "title": "Analysis Id"
@@ -553,22 +417,16 @@
             "description": "Successful Response",
             "content": {
               "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/StatusOnlyResponse"
-                }
+                "schema": { "$ref": "#/components/schemas/StatusOnlyResponse" }
               }
             }
           },
-          "404": {
-            "description": "Not found"
-          },
+          "404": { "description": "Not found" },
           "422": {
             "description": "Validation Error",
             "content": {
               "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
               }
             }
           }
@@ -586,21 +444,13 @@
             "description": "Successful Response",
             "content": {
               "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/UserSettings"
-                }
+                "schema": { "$ref": "#/components/schemas/UserSettings" }
               }
             }
           },
-          "404": {
-            "description": "Not found"
-          }
+          "404": { "description": "Not found" }
         },
-        "security": [
-          {
-            "JWT": []
-          }
-        ]
+        "security": [{ "JWT": [] }]
       },
       "post": {
         "tags": ["Node"],
@@ -623,31 +473,21 @@
             "description": "Successful Response",
             "content": {
               "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/UserSettings"
-                }
+                "schema": { "$ref": "#/components/schemas/UserSettings" }
               }
             }
           },
-          "404": {
-            "description": "Not found"
-          },
+          "404": { "description": "Not found" },
           "422": {
             "description": "Validation Error",
             "content": {
               "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
               }
             }
           }
         },
-        "security": [
-          {
-            "JWT": []
-          }
-        ]
+        "security": [{ "JWT": [] }]
       }
     },
     "/projects": {
@@ -656,25 +496,14 @@
         "summary": "List all of the projects",
         "description": "List all projects.",
         "operationId": "hub_project_get_projects_get",
-        "security": [
-          {
-            "JWT": []
-          }
-        ],
+        "security": [{ "JWT": [] }],
         "parameters": [
           {
             "name": "page",
             "in": "query",
             "required": false,
             "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
+              "anyOf": [{ "type": "string" }, { "type": "null" }],
               "description": "Pagination as JSON, e.g. {\"limit\": 50, \"offset\": 0}",
               "title": "Page"
             },
@@ -685,14 +514,7 @@
             "in": "query",
             "required": false,
             "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
+              "anyOf": [{ "type": "string" }, { "type": "null" }],
               "description": "Sort field; prefix with - for descending, + for ascending",
               "title": "Sort"
             },
@@ -703,14 +525,7 @@
             "in": "query",
             "required": false,
             "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
+              "anyOf": [{ "type": "string" }, { "type": "null" }],
               "description": "Comma-separated list of fields to return",
               "title": "Fields"
             },
@@ -721,14 +536,7 @@
             "in": "query",
             "required": false,
             "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
+              "anyOf": [{ "type": "string" }, { "type": "null" }],
               "description": "Comma-separated list of nested fields to include",
               "title": "Include"
             },
@@ -742,24 +550,18 @@
               "application/json": {
                 "schema": {
                   "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/Project"
-                  },
+                  "items": { "$ref": "#/components/schemas/Project" },
                   "title": "Response Hub Project Get Projects Get"
                 }
               }
             }
           },
-          "404": {
-            "description": "Not found"
-          },
+          "404": { "description": "Not found" },
           "422": {
             "description": "Validation Error",
             "content": {
               "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
               }
             }
           }
@@ -772,11 +574,7 @@
         "summary": "List all of the project proposals",
         "description": "List project proposals.",
         "operationId": "hub_project_node_get_project_nodes_get",
-        "security": [
-          {
-            "JWT": []
-          }
-        ],
+        "security": [{ "JWT": [] }],
         "parameters": [
           {
             "name": "force_refresh",
@@ -793,14 +591,7 @@
             "in": "query",
             "required": false,
             "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
+              "anyOf": [{ "type": "string" }, { "type": "null" }],
               "description": "Pagination as JSON, e.g. {\"limit\": 50, \"offset\": 0}",
               "title": "Page"
             },
@@ -811,14 +602,7 @@
             "in": "query",
             "required": false,
             "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
+              "anyOf": [{ "type": "string" }, { "type": "null" }],
               "description": "Sort field; prefix with - for descending, + for ascending",
               "title": "Sort"
             },
@@ -829,14 +613,7 @@
             "in": "query",
             "required": false,
             "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
+              "anyOf": [{ "type": "string" }, { "type": "null" }],
               "description": "Comma-separated list of fields to return",
               "title": "Fields"
             },
@@ -847,14 +624,7 @@
             "in": "query",
             "required": false,
             "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
+              "anyOf": [{ "type": "string" }, { "type": "null" }],
               "description": "Comma-separated list of nested fields to include",
               "title": "Include"
             },
@@ -868,24 +638,18 @@
               "application/json": {
                 "schema": {
                   "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/ProjectNode"
-                  },
+                  "items": { "$ref": "#/components/schemas/ProjectNode" },
                   "title": "Response Hub Project Node Get Project Nodes Get"
                 }
               }
             }
           },
-          "404": {
-            "description": "Not found"
-          },
+          "404": { "description": "Not found" },
           "422": {
             "description": "Validation Error",
             "content": {
               "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
               }
             }
           }
@@ -898,11 +662,7 @@
         "summary": "List all of the analysis proposals",
         "description": "List all analysis nodes for give node.",
         "operationId": "hub_analysis_node_get_analysis_nodes_get",
-        "security": [
-          {
-            "JWT": []
-          }
-        ],
+        "security": [{ "JWT": [] }],
         "parameters": [
           {
             "name": "force_refresh",
@@ -919,14 +679,7 @@
             "in": "query",
             "required": false,
             "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
+              "anyOf": [{ "type": "string" }, { "type": "null" }],
               "description": "Pagination as JSON, e.g. {\"limit\": 50, \"offset\": 0}",
               "title": "Page"
             },
@@ -937,14 +690,7 @@
             "in": "query",
             "required": false,
             "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
+              "anyOf": [{ "type": "string" }, { "type": "null" }],
               "description": "Sort field; prefix with - for descending, + for ascending",
               "title": "Sort"
             },
@@ -955,14 +701,7 @@
             "in": "query",
             "required": false,
             "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
+              "anyOf": [{ "type": "string" }, { "type": "null" }],
               "description": "Comma-separated list of fields to return",
               "title": "Fields"
             },
@@ -973,14 +712,7 @@
             "in": "query",
             "required": false,
             "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
+              "anyOf": [{ "type": "string" }, { "type": "null" }],
               "description": "Comma-separated list of nested fields to include",
               "title": "Include"
             },
@@ -994,24 +726,18 @@
               "application/json": {
                 "schema": {
                   "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/AnalysisNode"
-                  },
+                  "items": { "$ref": "#/components/schemas/AnalysisNode" },
                   "title": "Response Hub Analysis Node Get Analysis Nodes Get"
                 }
               }
             }
           },
-          "404": {
-            "description": "Not found"
-          },
+          "404": { "description": "Not found" },
           "422": {
             "description": "Validation Error",
             "content": {
               "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
               }
             }
           }
@@ -1024,11 +750,7 @@
         "summary": "List a specific analysis node",
         "description": "List a specific analysis node.",
         "operationId": "hub_analysis_node_get_analysis_nodes__analysis_node_id__get",
-        "security": [
-          {
-            "JWT": []
-          }
-        ],
+        "security": [{ "JWT": [] }],
         "parameters": [
           {
             "name": "analysis_node_id",
@@ -1036,13 +758,8 @@
             "required": true,
             "schema": {
               "anyOf": [
-                {
-                  "type": "string",
-                  "format": "uuid"
-                },
-                {
-                  "type": "string"
-                }
+                { "type": "string", "format": "uuid" },
+                { "type": "string" }
               ],
               "description": "Analysis Node UUID.",
               "title": "Analysis Node Id"
@@ -1054,14 +771,7 @@
             "in": "query",
             "required": false,
             "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
+              "anyOf": [{ "type": "string" }, { "type": "null" }],
               "description": "Pagination as JSON, e.g. {\"limit\": 50, \"offset\": 0}",
               "title": "Page"
             },
@@ -1072,14 +782,7 @@
             "in": "query",
             "required": false,
             "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
+              "anyOf": [{ "type": "string" }, { "type": "null" }],
               "description": "Sort field; prefix with - for descending, + for ascending",
               "title": "Sort"
             },
@@ -1090,14 +793,7 @@
             "in": "query",
             "required": false,
             "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
+              "anyOf": [{ "type": "string" }, { "type": "null" }],
               "description": "Comma-separated list of fields to return",
               "title": "Fields"
             },
@@ -1108,14 +804,7 @@
             "in": "query",
             "required": false,
             "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
+              "anyOf": [{ "type": "string" }, { "type": "null" }],
               "description": "Comma-separated list of nested fields to include",
               "title": "Include"
             },
@@ -1127,22 +816,16 @@
             "description": "Successful Response",
             "content": {
               "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/AnalysisNode"
-                }
+                "schema": { "$ref": "#/components/schemas/AnalysisNode" }
               }
             }
           },
-          "404": {
-            "description": "Not found"
-          },
+          "404": { "description": "Not found" },
           "422": {
             "description": "Validation Error",
             "content": {
               "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
               }
             }
           }
@@ -1160,21 +843,13 @@
             "description": "Successful Response",
             "content": {
               "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/NodeTypeResponse"
-                }
+                "schema": { "$ref": "#/components/schemas/NodeTypeResponse" }
               }
             }
           },
-          "404": {
-            "description": "Not found"
-          }
+          "404": { "description": "Not found" }
         },
-        "security": [
-          {
-            "JWT": []
-          }
-        ]
+        "security": [{ "JWT": [] }]
       }
     },
     "/local": {
@@ -1183,11 +858,7 @@
         "summary": "Storage.Local.Delete",
         "description": "Delete all objects in S3 and all Postgres database entries related to the specified project.\n\nReturns a 200 on success, a 400 if the project is still available on the Hub and a 403 if it is not the\nHub Adapter client that sends the request. In both error cases nothing is deleted at all.",
         "operationId": "storage_local_delete_local_delete",
-        "security": [
-          {
-            "JWT": []
-          }
-        ],
+        "security": [{ "JWT": [] }],
         "parameters": [
           {
             "name": "project_id",
@@ -1195,13 +866,8 @@
             "required": true,
             "schema": {
               "anyOf": [
-                {
-                  "type": "string",
-                  "format": "uuid"
-                },
-                {
-                  "type": "string"
-                }
+                { "type": "string", "format": "uuid" },
+                { "type": "string" }
               ],
               "description": "UUID of the associated project.",
               "title": "Project Id"
@@ -1212,22 +878,14 @@
         "responses": {
           "200": {
             "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {}
-              }
-            }
+            "content": { "application/json": { "schema": {} } }
           },
-          "404": {
-            "description": "Not found"
-          },
+          "404": { "description": "Not found" },
           "422": {
             "description": "Validation Error",
             "content": {
               "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
               }
             }
           }
@@ -1240,11 +898,7 @@
         "summary": "Kong.Datastore.Get",
         "description": "List all available data stores (referred to as services by kong).",
         "operationId": "kong_datastore_get_kong_datastore_get",
-        "security": [
-          {
-            "JWT": []
-          }
-        ],
+        "security": [{ "JWT": [] }],
         "parameters": [
           {
             "name": "ds_type",
@@ -1252,12 +906,8 @@
             "required": false,
             "schema": {
               "anyOf": [
-                {
-                  "$ref": "#/components/schemas/DataStoreType"
-                },
-                {
-                  "type": "null"
-                }
+                { "$ref": "#/components/schemas/DataStoreType" },
+                { "type": "null" }
               ],
               "description": "Filter by data store type",
               "title": "Ds Type"
@@ -1282,22 +932,16 @@
             "description": "Successful Response",
             "content": {
               "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ListServices"
-                }
+                "schema": { "$ref": "#/components/schemas/ListServices" }
               }
             }
           },
-          "404": {
-            "description": "Not found"
-          },
+          "404": { "description": "Not found" },
           "422": {
             "description": "Validation Error",
             "content": {
               "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
               }
             }
           }
@@ -1310,11 +954,7 @@
         "summary": "Kong.Datastore.Get",
         "description": "Retrieve a specific data store by its Kong service ID or display name.\n\nFor backwards compatibility, a project ID is also accepted. If no service matches directly,\nall data stores currently linked to that project are returned instead.",
         "operationId": "kong_datastore_get_kong_datastore__datastore_id_or_name__get",
-        "security": [
-          {
-            "JWT": []
-          }
-        ],
+        "security": [{ "JWT": [] }],
         "parameters": [
           {
             "name": "datastore_id_or_name",
@@ -1345,22 +985,16 @@
             "description": "Successful Response",
             "content": {
               "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ListServices"
-                }
+                "schema": { "$ref": "#/components/schemas/ListServices" }
               }
             }
           },
-          "404": {
-            "description": "Not found"
-          },
+          "404": { "description": "Not found" },
           "422": {
             "description": "Validation Error",
             "content": {
               "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
               }
             }
           }
@@ -1371,11 +1005,7 @@
         "summary": "Kong.Datastore.Delete",
         "description": "Delete a data store (service). Refused with 409 while projects link it, unless cascade=true.\n\nCascading removes the link routes only, consumers (analyses) belong to projects and are untouched.\n\nFor backwards compatibility, a project ID is also accepted in place of the data store id/name, but only if\nit resolves to exactly one linked data store, otherwise refused with 409 if the project is linked to more than 1",
         "operationId": "kong_datastore_delete_kong_datastore__datastore_id_or_name__delete",
-        "security": [
-          {
-            "JWT": []
-          }
-        ],
+        "security": [{ "JWT": [] }],
         "parameters": [
           {
             "name": "datastore_id_or_name",
@@ -1404,22 +1034,14 @@
         "responses": {
           "200": {
             "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {}
-              }
-            }
+            "content": { "application/json": { "schema": {} } }
           },
-          "404": {
-            "description": "Not found"
-          },
+          "404": { "description": "Not found" },
           "422": {
             "description": "Validation Error",
             "content": {
               "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
               }
             }
           }
@@ -1432,11 +1054,7 @@
         "summary": "Kong.Project.Get",
         "description": "List all projects (referred to as routes by kong) available, can be filtered by project_id.\n\nSet \"detailed\" to True to include detailed information on the linked kong service.",
         "operationId": "kong_project_get_kong_project_get",
-        "security": [
-          {
-            "JWT": []
-          }
-        ],
+        "security": [{ "JWT": [] }],
         "parameters": [
           {
             "name": "detailed",
@@ -1456,22 +1074,16 @@
             "description": "Successful Response",
             "content": {
               "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ListRoutes"
-                }
+                "schema": { "$ref": "#/components/schemas/ListRoutes" }
               }
             }
           },
-          "404": {
-            "description": "Not found"
-          },
+          "404": { "description": "Not found" },
           "422": {
             "description": "Validation Error",
             "content": {
               "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
               }
             }
           }
@@ -1505,25 +1117,17 @@
               }
             }
           },
-          "404": {
-            "description": "Not found"
-          },
+          "404": { "description": "Not found" },
           "422": {
             "description": "Validation Error",
             "content": {
               "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
               }
             }
           }
         },
-        "security": [
-          {
-            "JWT": []
-          }
-        ]
+        "security": [{ "JWT": [] }]
       }
     },
     "/kong/project/{project_id}/datastore/{datastore_id}/health": {
@@ -1532,11 +1136,7 @@
         "summary": "Kong.Probe",
         "description": "Test whether Kong can read the given data store through the project's link.\n\nBecause we use the key-auth plugin, a consumer is required for pinging the data service.",
         "operationId": "kong_probe_kong_project__project_id__datastore__datastore_id__health_get",
-        "security": [
-          {
-            "JWT": []
-          }
-        ],
+        "security": [{ "JWT": [] }],
         "parameters": [
           {
             "name": "project_id",
@@ -1544,13 +1144,8 @@
             "required": true,
             "schema": {
               "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "string",
-                  "format": "uuid"
-                }
+                { "type": "string" },
+                { "type": "string", "format": "uuid" }
               ],
               "description": "UUID of the project.",
               "title": "Project Id"
@@ -1563,13 +1158,8 @@
             "required": true,
             "schema": {
               "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "string",
-                  "format": "uuid"
-                }
+                { "type": "string" },
+                { "type": "string", "format": "uuid" }
               ],
               "description": "Kong service ID of the data store.",
               "title": "Datastore Id"
@@ -1580,22 +1170,14 @@
         "responses": {
           "200": {
             "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {}
-              }
-            }
+            "content": { "application/json": { "schema": {} } }
           },
-          "404": {
-            "description": "Not found"
-          },
+          "404": { "description": "Not found" },
           "422": {
             "description": "Validation Error",
             "content": {
               "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
               }
             }
           }
@@ -1612,9 +1194,7 @@
             "description": "Return HTTP Status Code 200 (OK)",
             "content": {
               "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HealthCheck"
-                }
+                "schema": { "$ref": "#/components/schemas/HealthCheck" }
               }
             }
           }
@@ -1654,13 +1234,8 @@
             "required": false,
             "schema": {
               "anyOf": [
-                {
-                  "type": "string",
-                  "format": "date-time"
-                },
-                {
-                  "type": "null"
-                }
+                { "type": "string", "format": "date-time" },
+                { "type": "null" }
               ],
               "description": "Fetch checks from this timestamp using ISO8601 format. Defaults to 24 hours ago",
               "title": "Start Date"
@@ -1673,13 +1248,8 @@
             "required": false,
             "schema": {
               "anyOf": [
-                {
-                  "type": "string",
-                  "format": "date-time"
-                },
-                {
-                  "type": "null"
-                }
+                { "type": "string", "format": "date-time" },
+                { "type": "null" }
               ],
               "description": "Fetch checks up to this timestamp using ISO8601 format. Defaults to now",
               "title": "End Date"
@@ -1692,15 +1262,8 @@
             "required": false,
             "schema": {
               "anyOf": [
-                {
-                  "type": "array",
-                  "items": {
-                    "type": "string"
-                  }
-                },
-                {
-                  "type": "null"
-                }
+                { "type": "array", "items": { "type": "string" } },
+                { "type": "null" }
               ],
               "description": "Limit the response to these services. Can be repeated. Defaults to all services",
               "title": "Service"
@@ -1725,14 +1288,8 @@
             "required": false,
             "schema": {
               "anyOf": [
-                {
-                  "type": "integer",
-                  "maximum": 86400,
-                  "exclusiveMinimum": 0
-                },
-                {
-                  "type": "null"
-                }
+                { "type": "integer", "maximum": 86400, "exclusiveMinimum": 0 },
+                { "type": "null" }
               ],
               "description": "Aggregate checks into slices this many seconds wide instead of returning raw datapoints. Slices with no checks are omitted",
               "title": "Resolution"
@@ -1769,52 +1326,7 @@
             "description": "Validation Error",
             "content": {
               "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/token": {
-      "post": {
-        "tags": ["Auth"],
-        "summary": "Get a token from the IDP",
-        "description": "Get a JWT from the IDP by passing a valid username and password.\n\nThis token can then be used to authenticate\nyourself with this API. If no client ID/secret is provided, it will be autofilled using the hub adapter.",
-        "operationId": "get_token_token_post",
-        "requestBody": {
-          "content": {
-            "application/x-www-form-urlencoded": {
-              "schema": {
-                "$ref": "#/components/schemas/Body_get_token_token_post"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Token"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Not found"
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
               }
             }
           }
@@ -1827,11 +1339,7 @@
         "summary": "Logs.Events.Get",
         "description": "Retrieve a selection of logged events.",
         "operationId": "logs_events_get_events_get",
-        "security": [
-          {
-            "JWT": []
-          }
-        ],
+        "security": [{ "JWT": [] }],
         "parameters": [
           {
             "name": "limit",
@@ -1839,12 +1347,8 @@
             "required": false,
             "schema": {
               "anyOf": [
-                {
-                  "type": "integer"
-                },
-                {
-                  "type": "null"
-                }
+                { "type": "integer", "maximum": 10000, "minimum": 1 },
+                { "type": "null" }
               ],
               "description": "Maximum number of events to return",
               "default": 50,
@@ -1858,12 +1362,8 @@
             "required": false,
             "schema": {
               "anyOf": [
-                {
-                  "type": "integer"
-                },
-                {
-                  "type": "null"
-                }
+                { "type": "integer", "minimum": 0 },
+                { "type": "null" }
               ],
               "description": "Number of events to offset by",
               "title": "Offset"
@@ -1876,12 +1376,8 @@
             "required": false,
             "schema": {
               "anyOf": [
-                {
-                  "$ref": "#/components/schemas/ServiceTag"
-                },
-                {
-                  "type": "null"
-                }
+                { "$ref": "#/components/schemas/ServiceTag" },
+                { "type": "null" }
               ],
               "description": "Filter events by service tag",
               "title": "Service Tag"
@@ -1893,14 +1389,7 @@
             "in": "query",
             "required": false,
             "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
+              "anyOf": [{ "type": "string" }, { "type": "null" }],
               "description": "Filter events by username",
               "title": "Username"
             },
@@ -1912,13 +1401,8 @@
             "required": false,
             "schema": {
               "anyOf": [
-                {
-                  "type": "string",
-                  "format": "date-time"
-                },
-                {
-                  "type": "null"
-                }
+                { "type": "string", "format": "date-time" },
+                { "type": "null" }
               ],
               "description": "Filter events by start date using ISO8601 format",
               "title": "Start Date"
@@ -1931,13 +1415,8 @@
             "required": false,
             "schema": {
               "anyOf": [
-                {
-                  "type": "string",
-                  "format": "date-time"
-                },
-                {
-                  "type": "null"
-                }
+                { "type": "string", "format": "date-time" },
+                { "type": "null" }
               ],
               "description": "Filter events by end date using ISO8601 format",
               "title": "End Date"
@@ -1950,22 +1429,16 @@
             "description": "Successful Response",
             "content": {
               "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/EventLogResponse"
-                }
+                "schema": { "$ref": "#/components/schemas/EventLogResponse" }
               }
             }
           },
-          "404": {
-            "description": "Not found"
-          },
+          "404": { "description": "Not found" },
           "422": {
             "description": "Validation Error",
             "content": {
               "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
               }
             }
           }
@@ -1981,21 +1454,11 @@
         "responses": {
           "201": {
             "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {}
-              }
-            }
+            "content": { "application/json": { "schema": {} } }
           },
-          "404": {
-            "description": "Not found"
-          }
+          "404": { "description": "Not found" }
         },
-        "security": [
-          {
-            "JWT": []
-          }
-        ]
+        "security": [{ "JWT": [] }]
       }
     },
     "/events/signout": {
@@ -2007,21 +1470,11 @@
         "responses": {
           "201": {
             "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {}
-              }
-            }
+            "content": { "application/json": { "schema": {} } }
           },
-          "404": {
-            "description": "Not found"
-          }
+          "404": { "description": "Not found" }
         },
-        "security": [
-          {
-            "JWT": []
-          }
-        ]
+        "security": [{ "JWT": [] }]
       }
     },
     "/logs/{analysis_id}": {
@@ -2030,11 +1483,7 @@
         "summary": "Logs.Analysis.Live.Get",
         "description": "Get the latest logs for both containers of an analysis (highest run number).",
         "operationId": "logs_analysis_live_get_logs__analysis_id__get",
-        "security": [
-          {
-            "JWT": []
-          }
-        ],
+        "security": [{ "JWT": [] }],
         "parameters": [
           {
             "name": "analysis_id",
@@ -2054,13 +1503,8 @@
             "required": false,
             "schema": {
               "anyOf": [
-                {
-                  "type": "string",
-                  "format": "date-time"
-                },
-                {
-                  "type": "null"
-                }
+                { "type": "string", "format": "date-time" },
+                { "type": "null" }
               ],
               "description": "Filter logs from this timestamp using ISO8601 format",
               "title": "Start Date"
@@ -2073,13 +1517,8 @@
             "required": false,
             "schema": {
               "anyOf": [
-                {
-                  "type": "string",
-                  "format": "date-time"
-                },
-                {
-                  "type": "null"
-                }
+                { "type": "string", "format": "date-time" },
+                { "type": "null" }
               ],
               "description": "Filter logs up to this timestamp using ISO8601 format",
               "title": "End Date"
@@ -2091,32 +1530,22 @@
             "in": "query",
             "required": false,
             "schema": {
-              "anyOf": [
-                {
-                  "type": "integer"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Maximum number of log lines to return per container",
+              "type": "integer",
+              "maximum": 5000,
+              "minimum": 1,
+              "description": "Maximum number of log lines to return per container, newest first",
+              "default": 1000,
               "title": "Limit"
             },
-            "description": "Maximum number of log lines to return per container"
+            "description": "Maximum number of log lines to return per container, newest first"
           },
           {
             "name": "offset",
             "in": "query",
             "required": false,
             "schema": {
-              "anyOf": [
-                {
-                  "type": "integer"
-                },
-                {
-                  "type": "null"
-                }
-              ],
+              "type": "integer",
+              "minimum": 0,
               "description": "Number of log lines to skip per container",
               "default": 0,
               "title": "Offset"
@@ -2135,16 +1564,12 @@
               }
             }
           },
-          "404": {
-            "description": "Not found"
-          },
+          "404": { "description": "Not found" },
           "422": {
             "description": "Validation Error",
             "content": {
               "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
               }
             }
           }
@@ -2155,13 +1580,9 @@
       "get": {
         "tags": ["Logs"],
         "summary": "Logs.Analysis.History.Get",
-        "description": "Get logs for all runs of an analysis, sorted by run number ascending.",
+        "description": "Get logs for the runs of an analysis, sorted by run number ascending.",
         "operationId": "logs_analysis_history_get_history__analysis_id__get",
-        "security": [
-          {
-            "JWT": []
-          }
-        ],
+        "security": [{ "JWT": [] }],
         "parameters": [
           {
             "name": "analysis_id",
@@ -2181,13 +1602,8 @@
             "required": false,
             "schema": {
               "anyOf": [
-                {
-                  "type": "string",
-                  "format": "date-time"
-                },
-                {
-                  "type": "null"
-                }
+                { "type": "string", "format": "date-time" },
+                { "type": "null" }
               ],
               "description": "Filter logs from this timestamp using ISO8601 format",
               "title": "Start Date"
@@ -2200,13 +1616,8 @@
             "required": false,
             "schema": {
               "anyOf": [
-                {
-                  "type": "string",
-                  "format": "date-time"
-                },
-                {
-                  "type": "null"
-                }
+                { "type": "string", "format": "date-time" },
+                { "type": "null" }
               ],
               "description": "Filter logs up to this timestamp using ISO8601 format",
               "title": "End Date"
@@ -2218,18 +1629,14 @@
             "in": "query",
             "required": false,
             "schema": {
-              "anyOf": [
-                {
-                  "type": "integer"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Maximum number of log lines to return per container",
+              "type": "integer",
+              "maximum": 5000,
+              "minimum": 1,
+              "description": "Maximum number of log lines to return per container, newest first",
+              "default": 1000,
               "title": "Limit"
             },
-            "description": "Maximum number of log lines to return per container"
+            "description": "Maximum number of log lines to return per container, newest first"
           },
           {
             "name": "offset",
@@ -2237,11 +1644,26 @@
             "required": false,
             "schema": {
               "type": "integer",
+              "minimum": 0,
               "description": "Number of log lines to skip per container",
               "default": 0,
               "title": "Offset"
             },
             "description": "Number of log lines to skip per container"
+          },
+          {
+            "name": "run_number",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                { "type": "integer", "minimum": 0 },
+                { "type": "null" }
+              ],
+              "description": "Only return the logs of this run",
+              "title": "Run Number"
+            },
+            "description": "Only return the logs of this run"
           }
         ],
         "responses": {
@@ -2255,16 +1677,12 @@
               }
             }
           },
-          "404": {
-            "description": "Not found"
-          },
+          "404": { "description": "Not found" },
           "422": {
             "description": "Validation Error",
             "content": {
               "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
               }
             }
           }
@@ -2277,11 +1695,7 @@
         "summary": "Logs.Netstats.Get",
         "description": "Retrieve network traffic statistics from netstats log events.",
         "operationId": "logs_netstats_get_netstats_get",
-        "security": [
-          {
-            "JWT": []
-          }
-        ],
+        "security": [{ "JWT": [] }],
         "parameters": [
           {
             "name": "analysis_id",
@@ -2289,13 +1703,8 @@
             "required": false,
             "schema": {
               "anyOf": [
-                {
-                  "type": "string",
-                  "format": "uuid"
-                },
-                {
-                  "type": "null"
-                }
+                { "type": "string", "format": "uuid" },
+                { "type": "null" }
               ],
               "description": "Filter by analysis UUID",
               "title": "Analysis Id"
@@ -2308,13 +1717,8 @@
             "required": false,
             "schema": {
               "anyOf": [
-                {
-                  "type": "string",
-                  "format": "date-time"
-                },
-                {
-                  "type": "null"
-                }
+                { "type": "string", "format": "date-time" },
+                { "type": "null" }
               ],
               "description": "Filter by start date using ISO8601 format",
               "title": "Start Date"
@@ -2327,13 +1731,8 @@
             "required": false,
             "schema": {
               "anyOf": [
-                {
-                  "type": "string",
-                  "format": "date-time"
-                },
-                {
-                  "type": "null"
-                }
+                { "type": "string", "format": "date-time" },
+                { "type": "null" }
               ],
               "description": "Filter by end date using ISO8601 format",
               "title": "End Date"
@@ -2358,22 +1757,16 @@
             "description": "Successful Response",
             "content": {
               "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/NetStatResponse"
-                }
+                "schema": { "$ref": "#/components/schemas/NetStatResponse" }
               }
             }
           },
-          "404": {
-            "description": "Not found"
-          },
+          "404": { "description": "Not found" },
           "422": {
             "description": "Validation Error",
             "content": {
               "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
               }
             }
           }
@@ -2389,9 +1782,7 @@
         "requestBody": {
           "content": {
             "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/LogQLQueryRequest"
-              }
+              "schema": { "$ref": "#/components/schemas/LogQLQueryRequest" }
             }
           },
           "required": true
@@ -2401,31 +1792,21 @@
             "description": "Successful Response",
             "content": {
               "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/LogQLQueryResponse"
-                }
+                "schema": { "$ref": "#/components/schemas/LogQLQueryResponse" }
               }
             }
           },
-          "404": {
-            "description": "Not found"
-          },
+          "404": { "description": "Not found" },
           "422": {
             "description": "Validation Error",
             "content": {
               "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
               }
             }
           }
         },
-        "security": [
-          {
-            "JWT": []
-          }
-        ]
+        "security": [{ "JWT": [] }]
       }
     },
     "/requests": {
@@ -2434,11 +1815,7 @@
         "summary": "Logs.Requests.Get",
         "description": "Get total API request count and a per-endpoint breakdown grouped by HTTP method and path.",
         "operationId": "logs_requests_get_requests_get",
-        "security": [
-          {
-            "JWT": []
-          }
-        ],
+        "security": [{ "JWT": [] }],
         "parameters": [
           {
             "name": "start_date",
@@ -2446,13 +1823,8 @@
             "required": false,
             "schema": {
               "anyOf": [
-                {
-                  "type": "string",
-                  "format": "date-time"
-                },
-                {
-                  "type": "null"
-                }
+                { "type": "string", "format": "date-time" },
+                { "type": "null" }
               ],
               "description": "Filter requests from this timestamp using ISO8601 format",
               "title": "Start Date"
@@ -2465,13 +1837,8 @@
             "required": false,
             "schema": {
               "anyOf": [
-                {
-                  "type": "string",
-                  "format": "date-time"
-                },
-                {
-                  "type": "null"
-                }
+                { "type": "string", "format": "date-time" },
+                { "type": "null" }
               ],
               "description": "Filter requests up to this timestamp using ISO8601 format",
               "title": "End Date"
@@ -2483,14 +1850,7 @@
             "in": "query",
             "required": false,
             "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
+              "anyOf": [{ "type": "string" }, { "type": "null" }],
               "description": "Filter breakdown to paths starting with this prefix",
               "title": "Endpoint"
             },
@@ -2501,14 +1861,7 @@
             "in": "query",
             "required": false,
             "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
+              "anyOf": [{ "type": "string" }, { "type": "null" }],
               "description": "Filter breakdown to a specific HTTP method (e.g. GET, POST, DELETE)",
               "title": "Method"
             },
@@ -2526,16 +1879,12 @@
               }
             }
           },
-          "404": {
-            "description": "Not found"
-          },
+          "404": { "description": "Not found" },
           "422": {
             "description": "Validation Error",
             "content": {
               "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
               }
             }
           }
@@ -2549,60 +1898,28 @@
         "properties": {
           "consumer": {
             "anyOf": [
-              {
-                "$ref": "#/components/schemas/ACLConsumer"
-              },
-              {
-                "type": "null"
-              }
+              { "$ref": "#/components/schemas/ACLConsumer" },
+              { "type": "null" }
             ]
           },
           "created_at": {
-            "anyOf": [
-              {
-                "type": "integer"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "integer" }, { "type": "null" }],
             "title": "Created At",
             "description": "Unix epoch when the resource was created."
           },
           "id": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
             "title": "Id"
           },
           "group": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
             "title": "Group",
             "description": "The group that this ACL represents."
           },
           "tags": {
             "anyOf": [
-              {
-                "items": {
-                  "type": "string"
-                },
-                "type": "array"
-              },
-              {
-                "type": "null"
-              }
+              { "items": { "type": "string" }, "type": "array" },
+              { "type": "null" }
             ],
             "title": "Tags",
             "description": "An optional set of strings associated with the ACL for grouping and filtering."
@@ -2615,14 +1932,7 @@
       "ACLConsumer": {
         "properties": {
           "id": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
             "title": "Id"
           }
         },
@@ -2633,36 +1943,15 @@
       "Analysis": {
         "properties": {
           "description": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
             "title": "Description"
           },
           "name": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
             "title": "Name"
           },
           "displayName": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
             "title": "Displayname"
           },
           "projectId": {
@@ -2672,25 +1961,15 @@
           },
           "masterImageId": {
             "anyOf": [
-              {
-                "type": "string",
-                "format": "uuid"
-              },
-              {
-                "type": "null"
-              }
+              { "type": "string", "format": "uuid" },
+              { "type": "null" }
             ],
             "title": "Masterimageid"
           },
           "registryId": {
             "anyOf": [
-              {
-                "type": "string",
-                "format": "uuid"
-              },
-              {
-                "type": "null"
-              }
+              { "type": "string", "format": "uuid" },
+              { "type": "null" }
             ],
             "title": "Registryid"
           },
@@ -2701,19 +1980,9 @@
             "type": "array",
             "title": "Imagecommandarguments"
           },
-          "id": {
-            "type": "string",
-            "format": "uuid",
-            "title": "Id"
-          },
-          "nodes": {
-            "type": "integer",
-            "title": "Nodes"
-          },
-          "nodesApproved": {
-            "type": "integer",
-            "title": "Nodesapproved"
-          },
+          "id": { "type": "string", "format": "uuid", "title": "Id" },
+          "nodes": { "type": "integer", "title": "Nodes" },
+          "nodesApproved": { "type": "integer", "title": "Nodesapproved" },
           "configurationLocked": {
             "type": "boolean",
             "title": "Configurationlocked"
@@ -2752,9 +2021,7 @@
                   "failed"
                 ]
               },
-              {
-                "type": "null"
-              }
+              { "type": "null" }
             ],
             "title": "Buildstatus"
           },
@@ -2763,47 +2030,19 @@
             "title": "Distributionnodesvalid"
           },
           "buildProgress": {
-            "anyOf": [
-              {
-                "type": "integer"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "integer" }, { "type": "null" }],
             "title": "Buildprogress"
           },
           "buildHash": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
             "title": "Buildhash"
           },
           "buildOs": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
             "title": "Buildos"
           },
           "buildSize": {
-            "anyOf": [
-              {
-                "type": "integer"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "integer" }, { "type": "null" }],
             "title": "Buildsize"
           },
           "distributionStatus": {
@@ -2820,21 +2059,12 @@
                   "failed"
                 ]
               },
-              {
-                "type": "null"
-              }
+              { "type": "null" }
             ],
             "title": "Distributionstatus"
           },
           "distributionProgress": {
-            "anyOf": [
-              {
-                "type": "integer"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "integer" }, { "type": "null" }],
             "title": "Distributionprogress"
           },
           "executionStatus": {
@@ -2851,21 +2081,12 @@
                   "failed"
                 ]
               },
-              {
-                "type": "null"
-              }
+              { "type": "null" }
             ],
             "title": "Executionstatus"
           },
           "executionProgress": {
-            "anyOf": [
-              {
-                "type": "integer"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "integer" }, { "type": "null" }],
             "title": "Executionprogress"
           },
           "createdAt": {
@@ -2880,54 +2101,29 @@
           },
           "registry": {
             "anyOf": [
-              {
-                "$ref": "#/components/schemas/Registry"
-              },
-              {
-                "type": "null"
-              }
+              { "$ref": "#/components/schemas/Registry" },
+              { "type": "null" }
             ]
           },
-          "realmId": {
-            "type": "string",
-            "format": "uuid",
-            "title": "Realmid"
-          },
-          "userId": {
-            "type": "string",
-            "format": "uuid",
-            "title": "Userid"
-          },
+          "realmId": { "type": "string", "format": "uuid", "title": "Realmid" },
+          "userId": { "type": "string", "format": "uuid", "title": "Userid" },
           "clientId": {
             "anyOf": [
-              {
-                "type": "string",
-                "format": "uuid"
-              },
-              {
-                "type": "null"
-              }
+              { "type": "string", "format": "uuid" },
+              { "type": "null" }
             ],
             "title": "Clientid"
           },
           "project": {
             "anyOf": [
-              {
-                "$ref": "#/components/schemas/Project"
-              },
-              {
-                "type": "null"
-              }
+              { "$ref": "#/components/schemas/Project" },
+              { "type": "null" }
             ]
           },
           "masterImage": {
             "anyOf": [
-              {
-                "$ref": "#/components/schemas/MasterImage"
-              },
-              {
-                "type": "null"
-              }
+              { "$ref": "#/components/schemas/MasterImage" },
+              { "type": "null" }
             ]
           }
         },
@@ -2974,9 +2170,7 @@
             "title": "Analysis Id"
           },
           "runs": {
-            "items": {
-              "$ref": "#/components/schemas/RunLogs"
-            },
+            "items": { "$ref": "#/components/schemas/RunLogs" },
             "type": "array",
             "title": "Runs"
           }
@@ -2984,7 +2178,7 @@
         "type": "object",
         "required": ["analysis_id", "runs"],
         "title": "AnalysisLogHistoryResponse",
-        "description": "Logs for all runs of an analysis."
+        "description": "Logs for the runs of an analysis."
       },
       "AnalysisLogsResponse": {
         "properties": {
@@ -2993,21 +2187,20 @@
             "format": "uuid",
             "title": "Analysis Id"
           },
-          "run_number": {
-            "type": "integer",
-            "title": "Run Number"
+          "run_number": { "type": "integer", "title": "Run Number" },
+          "run_numbers": {
+            "items": { "type": "integer" },
+            "type": "array",
+            "title": "Run Numbers",
+            "default": []
           },
           "nginx_logs": {
-            "items": {
-              "$ref": "#/components/schemas/PodLog"
-            },
+            "items": { "$ref": "#/components/schemas/PodLog" },
             "type": "array",
             "title": "Nginx Logs"
           },
           "analysis_logs": {
-            "items": {
-              "$ref": "#/components/schemas/PodLog"
-            },
+            "items": { "$ref": "#/components/schemas/PodLog" },
             "type": "array",
             "title": "Analysis Logs"
           }
@@ -3029,25 +2222,12 @@
             "format": "uuid",
             "title": "Analysisid"
           },
-          "nodeId": {
-            "type": "string",
-            "format": "uuid",
-            "title": "Nodeid"
-          },
-          "id": {
-            "type": "string",
-            "format": "uuid",
-            "title": "Id"
-          },
+          "nodeId": { "type": "string", "format": "uuid", "title": "Nodeid" },
+          "id": { "type": "string", "format": "uuid", "title": "Id" },
           "approvalStatus": {
             "anyOf": [
-              {
-                "type": "string",
-                "enum": ["rejected", "approved"]
-              },
-              {
-                "type": "null"
-              }
+              { "type": "string", "enum": ["rejected", "approved"] },
+              { "type": "null" }
             ],
             "title": "Approvalstatus"
           },
@@ -3065,54 +2245,24 @@
                   "failed"
                 ]
               },
-              {
-                "type": "null"
-              }
+              { "type": "null" }
             ],
             "title": "Executionstatus"
           },
           "executionProgress": {
-            "anyOf": [
-              {
-                "type": "integer"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "integer" }, { "type": "null" }],
             "title": "Executionprogress"
           },
           "comment": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
             "title": "Comment"
           },
           "artifactTag": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
             "title": "Artifacttag"
           },
           "artifactDigest": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
             "title": "Artifactdigest"
           },
           "createdAt": {
@@ -3127,22 +2277,14 @@
           },
           "analysis": {
             "anyOf": [
-              {
-                "$ref": "#/components/schemas/Analysis"
-              },
-              {
-                "type": "null"
-              }
+              { "$ref": "#/components/schemas/Analysis" },
+              { "type": "null" }
             ]
           },
           "node": {
             "anyOf": [
-              {
-                "$ref": "#/components/schemas/Node"
-              },
-              {
-                "type": "null"
-              }
+              { "$ref": "#/components/schemas/Node" },
+              { "type": "null" }
             ]
           },
           "analysisRealmId": {
@@ -3176,18 +2318,9 @@
       },
       "AnalysisStatus": {
         "properties": {
-          "status": {
-            "$ref": "#/components/schemas/PodStatus"
-          },
+          "status": { "$ref": "#/components/schemas/PodStatus" },
           "progress": {
-            "anyOf": [
-              {
-                "type": "integer"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "integer" }, { "type": "null" }],
             "title": "Progress"
           }
         },
@@ -3198,15 +2331,10 @@
       },
       "ApiRequestCountResponse": {
         "properties": {
-          "total": {
-            "type": "integer",
-            "title": "Total"
-          },
+          "total": { "type": "integer", "title": "Total" },
           "data": {
             "additionalProperties": {
-              "additionalProperties": {
-                "type": "integer"
-              },
+              "additionalProperties": { "type": "integer" },
               "type": "object"
             },
             "type": "object",
@@ -3221,26 +2349,14 @@
       "AutostartSettings": {
         "properties": {
           "enabled": {
-            "anyOf": [
-              {
-                "type": "boolean"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "boolean" }, { "type": "null" }],
             "title": "Enabled",
             "default": false
           },
           "interval": {
             "anyOf": [
-              {
-                "type": "integer",
-                "exclusiveMinimum": 0.0
-              },
-              {
-                "type": "null"
-              }
+              { "type": "integer", "exclusiveMinimum": 0.0 },
+              { "type": "null" }
             ],
             "title": "Interval",
             "default": 60
@@ -3251,9 +2367,7 @@
             "default": false
           },
           "projects": {
-            "additionalProperties": {
-              "type": "boolean"
-            },
+            "additionalProperties": { "type": "boolean" },
             "type": "object",
             "title": "Projects",
             "default": {}
@@ -3264,42 +2378,18 @@
         "title": "AutostartSettings",
         "description": "Autostart Settings."
       },
-      "Body_get_token_token_post": {
-        "properties": {
-          "username": {
-            "type": "string",
-            "title": "Username",
-            "description": "IDP username"
-          },
-          "password": {
-            "type": "string",
-            "title": "Password",
-            "description": "IDP password"
-          }
-        },
-        "type": "object",
-        "required": ["username", "password"],
-        "title": "Body_get_token_token_post"
-      },
       "Body_kong_initialize_kong_initialize_post": {
         "properties": {
           "project_id": {
             "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "string",
-                "format": "uuid"
-              }
+              { "type": "string" },
+              { "type": "string", "format": "uuid" }
             ],
             "title": "Project Id",
             "description": "UUID of the project"
           },
           "protocols": {
-            "items": {
-              "$ref": "#/components/schemas/ProtocolCode"
-            },
+            "items": { "$ref": "#/components/schemas/ProtocolCode" },
             "type": "array",
             "title": "Protocols",
             "description": "List of acceptable transfer protocols. A combo of 'http', 'grpc', 'grpcs', 'tls', 'tcp'",
@@ -3308,14 +2398,10 @@
           "methods": {
             "anyOf": [
               {
-                "items": {
-                  "$ref": "#/components/schemas/HttpMethodCode"
-                },
+                "items": { "$ref": "#/components/schemas/HttpMethodCode" },
                 "type": "array"
               },
-              {
-                "type": "null"
-              }
+              { "type": "null" }
             ],
             "title": "Methods",
             "description": "List of acceptable HTTP methods"
@@ -3331,12 +2417,8 @@
           },
           "s3_config": {
             "anyOf": [
-              {
-                "$ref": "#/components/schemas/S3Config"
-              },
-              {
-                "type": "null"
-              }
+              { "$ref": "#/components/schemas/S3Config" },
+              { "type": "null" }
             ],
             "description": "S3 configuration"
           }
@@ -3349,26 +2431,16 @@
         "properties": {
           "analysis_id": {
             "anyOf": [
-              {
-                "type": "string",
-                "format": "uuid"
-              },
-              {
-                "type": "string"
-              }
+              { "type": "string", "format": "uuid" },
+              { "type": "string" }
             ],
             "title": "Analysis Id",
             "description": "Analysis UUID"
           },
           "project_id": {
             "anyOf": [
-              {
-                "type": "string",
-                "format": "uuid"
-              },
-              {
-                "type": "string"
-              }
+              { "type": "string", "format": "uuid" },
+              { "type": "string" }
             ],
             "title": "Project Id",
             "description": "Project UUID"
@@ -3385,84 +2457,34 @@
       },
       "CleanUpType": {
         "type": "string",
-        "enum": [
-          "all",
-          "analyzes",
-          "services",
-          "mb",
-          "rs",
-          "keycloak",
-          "zombies"
-        ],
+        "enum": ["all", "analyzes", "services", "mb", "rs", "zombies"],
         "title": "CleanUpType",
         "description": "Canned strings for cleanup endpoint"
       },
       "CleanupPodResponse": {
         "properties": {
           "all": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
             "title": "All"
           },
           "analyzes": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
             "title": "Analyzes"
           },
           "services": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
             "title": "Services"
           },
           "mb": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
             "title": "Mb"
           },
           "rs": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
             "title": "Rs"
           },
           "zombies": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
             "title": "Zombies"
           }
         },
@@ -3473,14 +2495,7 @@
       "CreateServiceRequestClientCertificate": {
         "properties": {
           "id": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
             "title": "Id"
           }
         },
@@ -3497,14 +2512,7 @@
       "DetailedRoute": {
         "properties": {
           "created_at": {
-            "anyOf": [
-              {
-                "type": "integer"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "integer" }, { "type": "null" }],
             "title": "Created At",
             "description": "Unix epoch when the resource was created."
           },
@@ -3516,212 +2524,108 @@
                 },
                 "type": "array"
               },
-              {
-                "type": "null"
-              }
+              { "type": "null" }
             ],
             "title": "Destinations",
             "description": "A list of IP destinations of incoming connections that match this route when using stream routing. Each entry is an object with fields \"ip\" (optionally in CIDR range notation) and/or \"port\"."
           },
           "headers": {
             "anyOf": [
-              {
-                "additionalProperties": true,
-                "type": "object"
-              },
-              {
-                "type": "null"
-              }
+              { "additionalProperties": true, "type": "object" },
+              { "type": "null" }
             ],
             "title": "Headers",
             "description": "One or more lists of values indexed by header name that will cause this route to match if present in the request. The `Host` header cannot be used with this hosts should be specified using the `hosts` attribute. When `headers` contains only one value and that value starts with the special prefix `~*`, the value is interpreted as a regular expression."
           },
           "hosts": {
             "anyOf": [
-              {
-                "items": {
-                  "type": "string"
-                },
-                "type": "array"
-              },
-              {
-                "type": "null"
-              }
+              { "items": { "type": "string" }, "type": "array" },
+              { "type": "null" }
             ],
             "title": "Hosts",
             "description": "A list of domain names that match this route. Note that the hosts value is case sensitive."
           },
           "https_redirect_status_code": {
-            "anyOf": [
-              {
-                "type": "integer"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "integer" }, { "type": "null" }],
             "title": "Https Redirect Status Code",
             "description": "The status code Kong responds with when all properties of a route match except the protocol i.e. if the protocol of the request is `HTTP` instead of `HTTPS`. `Location` header is injected by Kong if the field is set to 301, 302, 307 or 308. This config applies only if the route is configured to only accept the `https` protocol.",
             "default": 426
           },
           "id": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
             "title": "Id"
           },
           "methods": {
             "anyOf": [
-              {
-                "items": {
-                  "type": "string"
-                },
-                "type": "array"
-              },
-              {
-                "type": "null"
-              }
+              { "items": { "type": "string" }, "type": "array" },
+              { "type": "null" }
             ],
             "title": "Methods",
             "description": "A list of HTTP methods that match this route."
           },
           "name": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
             "title": "Name",
             "description": "The name of the route. Route names must be unique, and they are case sensitive. For example, there can be two different routes named \"test\" and \"Test\"."
           },
           "path_handling": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
             "title": "Path Handling",
             "description": "Controls how the service path, route path and requested path are combined when sending a request to the upstream. See above for a detailed description of each behavior.",
             "default": "v0"
           },
           "paths": {
             "anyOf": [
-              {
-                "items": {
-                  "type": "string"
-                },
-                "type": "array"
-              },
-              {
-                "type": "null"
-              }
+              { "items": { "type": "string" }, "type": "array" },
+              { "type": "null" }
             ],
             "title": "Paths",
             "description": "A list of paths that match this route."
           },
           "preserve_host": {
-            "anyOf": [
-              {
-                "type": "boolean"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "boolean" }, { "type": "null" }],
             "title": "Preserve Host",
             "description": "When matching a route via one of the `hosts` domain names, use the request `Host` header in the upstream request headers. If set to `false`, the upstream `Host` header will be that of the services `host`.",
             "default": false
           },
           "protocols": {
             "anyOf": [
-              {
-                "items": {
-                  "type": "string"
-                },
-                "type": "array"
-              },
-              {
-                "type": "null"
-              }
+              { "items": { "type": "string" }, "type": "array" },
+              { "type": "null" }
             ],
             "title": "Protocols",
             "description": "An array of the protocols this route should allow. See the [route Object](#route-object) section for a list of accepted protocols. When set to only `\"https\"`, HTTP requests are answered with an upgrade error. When set to only `\"http\"`, HTTPS requests are answered with an error."
           },
           "regex_priority": {
-            "anyOf": [
-              {
-                "type": "integer"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "integer" }, { "type": "null" }],
             "title": "Regex Priority",
             "description": "A number used to choose which route resolves a given request when several routes match it using regexes simultaneously. When two routes match the path and have the same `regex_priority`, the older one (lowest `created_at`) is used. Note that the priority for non-regex routes is different (longer non-regex routes are matched before shorter ones).",
             "default": 0
           },
           "request_buffering": {
-            "anyOf": [
-              {
-                "type": "boolean"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "boolean" }, { "type": "null" }],
             "title": "Request Buffering",
             "description": "Whether to enable request body buffering or not. With HTTP 1.1, it may make sense to turn this off on services that receive data with chunked transfer encoding.",
             "default": true
           },
           "response_buffering": {
-            "anyOf": [
-              {
-                "type": "boolean"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "boolean" }, { "type": "null" }],
             "title": "Response Buffering",
             "description": "Whether to enable response body buffering or not. With HTTP 1.1, it may make sense to turn this off on services that send data with chunked transfer encoding.",
             "default": true
           },
           "service": {
             "anyOf": [
-              {
-                "$ref": "#/components/schemas/Service"
-              },
-              {
-                "$ref": "#/components/schemas/RouteService"
-              },
-              {
-                "type": "null"
-              }
+              { "$ref": "#/components/schemas/Service" },
+              { "$ref": "#/components/schemas/RouteService" },
+              { "type": "null" }
             ],
             "title": "Service"
           },
           "snis": {
             "anyOf": [
-              {
-                "items": {
-                  "type": "string"
-                },
-                "type": "array"
-              },
-              {
-                "type": "null"
-              }
+              { "items": { "type": "string" }, "type": "array" },
+              { "type": "null" }
             ],
             "title": "Snis",
             "description": "A list of SNIs that match this route when using stream routing."
@@ -3734,50 +2638,27 @@
                 },
                 "type": "array"
               },
-              {
-                "type": "null"
-              }
+              { "type": "null" }
             ],
             "title": "Sources",
             "description": "A list of IP sources of incoming connections that match this route when using stream routing. Each entry is an object with fields \"ip\" (optionally in CIDR range notation) and/or \"port\"."
           },
           "strip_path": {
-            "anyOf": [
-              {
-                "type": "boolean"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "boolean" }, { "type": "null" }],
             "title": "Strip Path",
             "description": "When matching a route via one of the `paths`, strip the matching prefix from the upstream request URL.",
             "default": true
           },
           "tags": {
             "anyOf": [
-              {
-                "items": {
-                  "type": "string"
-                },
-                "type": "array"
-              },
-              {
-                "type": "null"
-              }
+              { "items": { "type": "string" }, "type": "array" },
+              { "type": "null" }
             ],
             "title": "Tags",
             "description": "An optional set of strings associated with the route for grouping and filtering."
           },
           "updated_at": {
-            "anyOf": [
-              {
-                "type": "integer"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "integer" }, { "type": "null" }],
             "title": "Updated At",
             "description": "Unix epoch when the resource was last updated."
           }
@@ -3790,238 +2671,108 @@
         "properties": {
           "ca_certificates": {
             "anyOf": [
-              {
-                "items": {
-                  "type": "string"
-                },
-                "type": "array"
-              },
-              {
-                "type": "null"
-              }
+              { "items": { "type": "string" }, "type": "array" },
+              { "type": "null" }
             ],
             "title": "Ca Certificates",
             "description": "Array of `CA Certificate` object UUIDs that are used to build the trust store while verifying upstream server's TLS certificate. If set to `null` when Nginx default is respected. If default CA list in Nginx are not specified and TLS verification is enabled, then handshake with upstream server will always fail (because no CA are trusted)."
           },
           "client_certificate": {
             "anyOf": [
-              {
-                "$ref": "#/components/schemas/ServiceClientCertificate"
-              },
-              {
-                "type": "null"
-              }
+              { "$ref": "#/components/schemas/ServiceClientCertificate" },
+              { "type": "null" }
             ]
           },
           "connect_timeout": {
-            "anyOf": [
-              {
-                "type": "integer"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "integer" }, { "type": "null" }],
             "title": "Connect Timeout",
             "description": "The timeout in milliseconds for establishing a connection to the upstream server.",
             "default": 60000
           },
           "created_at": {
-            "anyOf": [
-              {
-                "type": "integer"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "integer" }, { "type": "null" }],
             "title": "Created At",
             "description": "Unix epoch when the resource was created."
           },
           "enabled": {
-            "anyOf": [
-              {
-                "type": "boolean"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "boolean" }, { "type": "null" }],
             "title": "Enabled",
             "description": "Whether the service is active. If set to `false`, the proxy behavior will be as if any routes attached to it do not exist (404).",
             "default": true
           },
           "host": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
             "title": "Host",
             "description": "The host of the upstream server. Note that the host value is case sensitive."
           },
           "id": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
             "title": "Id"
           },
           "name": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
             "title": "Name",
             "description": "The service name."
           },
           "path": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
             "title": "Path",
             "description": "The path to be used in requests to the upstream server."
           },
           "port": {
-            "anyOf": [
-              {
-                "type": "integer"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "integer" }, { "type": "null" }],
             "title": "Port",
             "description": "The upstream server port.",
             "default": 80
           },
           "protocol": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
             "title": "Protocol",
             "description": "The protocol used to communicate with the upstream.",
             "default": "http"
           },
           "read_timeout": {
-            "anyOf": [
-              {
-                "type": "integer"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "integer" }, { "type": "null" }],
             "title": "Read Timeout",
             "description": "The timeout in milliseconds between two successive read operations for transmitting a request to the upstream server.",
             "default": 60000
           },
           "retries": {
-            "anyOf": [
-              {
-                "type": "integer"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "integer" }, { "type": "null" }],
             "title": "Retries",
             "description": "The number of retries to execute upon failure to proxy.",
             "default": 5
           },
           "tags": {
             "anyOf": [
-              {
-                "items": {
-                  "type": "string"
-                },
-                "type": "array"
-              },
-              {
-                "type": "null"
-              }
+              { "items": { "type": "string" }, "type": "array" },
+              { "type": "null" }
             ],
             "title": "Tags",
             "description": "An optional set of strings associated with the service for grouping and filtering."
           },
           "tls_verify": {
-            "anyOf": [
-              {
-                "type": "boolean"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "boolean" }, { "type": "null" }],
             "title": "Tls Verify",
             "description": "Whether to enable verification of upstream server TLS certificate. If set to `null`, then the Nginx default is respected."
           },
           "tls_verify_depth": {
-            "anyOf": [
-              {
-                "type": "integer"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "integer" }, { "type": "null" }],
             "title": "Tls Verify Depth",
             "description": "Maximum depth of chain while verifying Upstream server's TLS certificate. If set to `null`, then the Nginx default is respected.'"
           },
           "updated_at": {
-            "anyOf": [
-              {
-                "type": "integer"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "integer" }, { "type": "null" }],
             "title": "Updated At",
             "description": "Unix epoch when the resource was last updated."
           },
           "url": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
             "title": "Url",
             "description": "Helper field to set `protocol`, `host`, `port` and `path` using a URL. This field is write-only and is not returned in responses."
           },
           "write_timeout": {
-            "anyOf": [
-              {
-                "type": "integer"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "integer" }, { "type": "null" }],
             "title": "Write Timeout",
             "description": "The timeout in milliseconds between two successive write operations for transmitting a request to the upstream server.",
             "default": 60000
@@ -4029,14 +2780,10 @@
           "routes": {
             "anyOf": [
               {
-                "items": {
-                  "$ref": "#/components/schemas/Route"
-                },
+                "items": { "$ref": "#/components/schemas/Route" },
                 "type": "array"
               },
-              {
-                "type": "null"
-              }
+              { "type": "null" }
             ],
             "title": "Routes",
             "default": []
@@ -4048,62 +2795,34 @@
       },
       "DownstreamHealthCheck": {
         "properties": {
-          "po": {
-            "$ref": "#/components/schemas/HealthCheck"
-          },
-          "storage": {
-            "$ref": "#/components/schemas/HealthCheck"
-          },
-          "hub_core": {
-            "$ref": "#/components/schemas/HealthCheck"
-          },
-          "hub_auth": {
-            "$ref": "#/components/schemas/HealthCheck"
-          },
-          "idp": {
-            "$ref": "#/components/schemas/HealthCheck"
-          },
-          "kong": {
-            "$ref": "#/components/schemas/HealthCheck"
-          },
+          "po": { "$ref": "#/components/schemas/HealthCheck" },
+          "storage": { "$ref": "#/components/schemas/HealthCheck" },
+          "hub_core": { "$ref": "#/components/schemas/HealthCheck" },
+          "hub_auth": { "$ref": "#/components/schemas/HealthCheck" },
+          "idp": { "$ref": "#/components/schemas/HealthCheck" },
+          "kong": { "$ref": "#/components/schemas/HealthCheck" },
           "victoria_logs": {
             "anyOf": [
-              {
-                "$ref": "#/components/schemas/HealthCheck"
-              },
-              {
-                "type": "null"
-              }
+              { "$ref": "#/components/schemas/HealthCheck" },
+              { "type": "null" }
             ]
           },
           "message_broker": {
             "anyOf": [
-              {
-                "$ref": "#/components/schemas/HealthCheck"
-              },
-              {
-                "type": "null"
-              }
+              { "$ref": "#/components/schemas/HealthCheck" },
+              { "type": "null" }
             ]
           },
           "s3": {
             "anyOf": [
-              {
-                "$ref": "#/components/schemas/HealthCheck"
-              },
-              {
-                "type": "null"
-              }
+              { "$ref": "#/components/schemas/HealthCheck" },
+              { "type": "null" }
             ]
           },
           "fhir": {
             "anyOf": [
-              {
-                "$ref": "#/components/schemas/HealthCheck"
-              },
-              {
-                "type": "null"
-              }
+              { "$ref": "#/components/schemas/HealthCheck" },
+              { "type": "null" }
             ]
           }
         },
@@ -4114,43 +2833,19 @@
       },
       "EventLog": {
         "properties": {
-          "image": {
-            "type": "string",
-            "title": "Image"
-          },
-          "component": {
-            "type": "string",
-            "title": "Component"
-          },
-          "event_name": {
-            "type": "string",
-            "title": "Event Name"
-          },
-          "service": {
-            "$ref": "#/components/schemas/ServiceTag"
-          },
-          "level": {
-            "type": "string",
-            "title": "Level"
-          },
+          "image": { "type": "string", "title": "Image" },
+          "component": { "type": "string", "title": "Component" },
+          "event_name": { "type": "string", "title": "Event Name" },
+          "service": { "$ref": "#/components/schemas/ServiceTag" },
+          "level": { "type": "string", "title": "Level" },
           "timestamp": {
             "type": "string",
             "format": "date-time",
             "title": "Timestamp"
           },
-          "message": {
-            "type": "string",
-            "title": "Message"
-          },
+          "message": { "type": "string", "title": "Message" },
           "user": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
             "title": "User"
           }
         },
@@ -4170,15 +2865,11 @@
       "EventLogResponse": {
         "properties": {
           "data": {
-            "items": {
-              "$ref": "#/components/schemas/EventLog"
-            },
+            "items": { "$ref": "#/components/schemas/EventLog" },
             "type": "array",
             "title": "Data"
           },
-          "meta": {
-            "$ref": "#/components/schemas/Meta"
-          }
+          "meta": { "$ref": "#/components/schemas/Meta" }
         },
         "type": "object",
         "required": ["data", "meta"],
@@ -4188,9 +2879,7 @@
       "HTTPValidationError": {
         "properties": {
           "detail": {
-            "items": {
-              "$ref": "#/components/schemas/ValidationError"
-            },
+            "items": { "$ref": "#/components/schemas/ValidationError" },
             "type": "array",
             "title": "Detail"
           }
@@ -4200,40 +2889,17 @@
       },
       "HealthCheck": {
         "properties": {
-          "status": {
-            "$ref": "#/components/schemas/HealthStatus"
-          },
+          "status": { "$ref": "#/components/schemas/HealthStatus" },
           "status_code": {
-            "anyOf": [
-              {
-                "type": "integer"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "integer" }, { "type": "null" }],
             "title": "Status Code"
           },
           "message": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
             "title": "Message"
           },
           "latency_ms": {
-            "anyOf": [
-              {
-                "type": "number"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "number" }, { "type": "null" }],
             "title": "Latency Ms"
           }
         },
@@ -4269,25 +2935,15 @@
         "properties": {
           "analysis_id": {
             "anyOf": [
-              {
-                "type": "string",
-                "format": "uuid"
-              },
-              {
-                "type": "string"
-              }
+              { "type": "string", "format": "uuid" },
+              { "type": "string" }
             ],
             "title": "Analysis Id"
           },
           "project_id": {
             "anyOf": [
-              {
-                "type": "string",
-                "format": "uuid"
-              },
-              {
-                "type": "string"
-              }
+              { "type": "string", "format": "uuid" },
+              { "type": "string" }
             ],
             "title": "Project Id"
           }
@@ -4300,60 +2956,28 @@
         "properties": {
           "consumer": {
             "anyOf": [
-              {
-                "$ref": "#/components/schemas/KeyAuthConsumer"
-              },
-              {
-                "type": "null"
-              }
+              { "$ref": "#/components/schemas/KeyAuthConsumer" },
+              { "type": "null" }
             ]
           },
           "created_at": {
-            "anyOf": [
-              {
-                "type": "integer"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "integer" }, { "type": "null" }],
             "title": "Created At",
             "description": "Unix epoch when the resource was created."
           },
           "id": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
             "title": "Id"
           },
           "key": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
             "title": "Key",
             "description": "The key that will be used to authenticate the consumer. If this field is not specified, it will be auto-generated."
           },
           "tags": {
             "anyOf": [
-              {
-                "items": {
-                  "type": "string"
-                },
-                "type": "array"
-              },
-              {
-                "type": "null"
-              }
+              { "items": { "type": "string" }, "type": "array" },
+              { "type": "null" }
             ],
             "title": "Tags",
             "description": "An optional set of strings associated with the Key for grouping and filtering."
@@ -4366,14 +2990,7 @@
       "KeyAuthConsumer": {
         "properties": {
           "id": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
             "title": "Id"
           }
         },
@@ -4385,13 +3002,8 @@
         "properties": {
           "interval": {
             "anyOf": [
-              {
-                "type": "integer",
-                "exclusiveMinimum": 0.0
-              },
-              {
-                "type": "null"
-              }
+              { "type": "integer", "exclusiveMinimum": 0.0 },
+              { "type": "null" }
             ],
             "title": "Interval",
             "default": 600
@@ -4404,15 +3016,9 @@
       },
       "LinkDataStoreProject": {
         "properties": {
-          "route": {
-            "$ref": "#/components/schemas/Route"
-          },
-          "keyauth": {
-            "$ref": "#/components/schemas/KeyAuth"
-          },
-          "acl": {
-            "$ref": "#/components/schemas/ACL"
-          }
+          "route": { "$ref": "#/components/schemas/Route" },
+          "keyauth": { "$ref": "#/components/schemas/KeyAuth" },
+          "acl": { "$ref": "#/components/schemas/ACL" }
         },
         "type": "object",
         "required": ["route", "keyauth", "acl"],
@@ -4423,26 +3029,15 @@
           "data": {
             "anyOf": [
               {
-                "items": {
-                  "$ref": "#/components/schemas/DetailedRoute"
-                },
+                "items": { "$ref": "#/components/schemas/DetailedRoute" },
                 "type": "array"
               },
-              {
-                "type": "null"
-              }
+              { "type": "null" }
             ],
             "title": "Data"
           },
           "offset": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
             "title": "Offset",
             "description": "Offset is used to paginate through the API. Provide this value to the next list operation to fetch the next page"
           }
@@ -4456,26 +3051,15 @@
           "data": {
             "anyOf": [
               {
-                "items": {
-                  "$ref": "#/components/schemas/DetailedService"
-                },
+                "items": { "$ref": "#/components/schemas/DetailedService" },
                 "type": "array"
               },
-              {
-                "type": "null"
-              }
+              { "type": "null" }
             ],
             "title": "Data"
           },
           "offset": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
             "title": "Offset",
             "description": "Offset is used to paginate through the API. Provide this value to the next list operation to fetch the next page"
           }
@@ -4486,41 +3070,31 @@
       },
       "LogQLQueryRequest": {
         "properties": {
-          "query": {
-            "type": "string",
-            "title": "Query"
-          },
+          "query": { "type": "string", "title": "Query" },
           "limit": {
             "type": "integer",
+            "maximum": 10000.0,
+            "minimum": 1.0,
             "title": "Limit",
             "default": 50
           },
           "offset": {
             "type": "integer",
+            "minimum": 0.0,
             "title": "Offset",
             "default": 0
           },
           "start": {
             "anyOf": [
-              {
-                "type": "string",
-                "format": "date-time"
-              },
-              {
-                "type": "null"
-              }
+              { "type": "string", "format": "date-time" },
+              { "type": "null" }
             ],
             "title": "Start"
           },
           "end": {
             "anyOf": [
-              {
-                "type": "string",
-                "format": "date-time"
-              },
-              {
-                "type": "null"
-              }
+              { "type": "string", "format": "date-time" },
+              { "type": "null" }
             ],
             "title": "End"
           }
@@ -4533,16 +3107,11 @@
       "LogQLQueryResponse": {
         "properties": {
           "data": {
-            "items": {
-              "additionalProperties": true,
-              "type": "object"
-            },
+            "items": { "additionalProperties": true, "type": "object" },
             "type": "array",
             "title": "Data"
           },
-          "meta": {
-            "$ref": "#/components/schemas/Meta"
-          }
+          "meta": { "$ref": "#/components/schemas/Meta" }
         },
         "type": "object",
         "required": ["data", "meta"],
@@ -4551,30 +3120,13 @@
       },
       "MasterImage": {
         "properties": {
-          "id": {
-            "type": "string",
-            "format": "uuid",
-            "title": "Id"
-          },
+          "id": { "type": "string", "format": "uuid", "title": "Id" },
           "path": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
             "title": "Path"
           },
-          "virtualPath": {
-            "type": "string",
-            "title": "Virtualpath"
-          },
-          "groupVirtualPath": {
-            "type": "string",
-            "title": "Groupvirtualpath"
-          },
+          "virtualPath": { "type": "string", "title": "Virtualpath" },
+          "groupVirtualPath": { "type": "string", "title": "Groupvirtualpath" },
           "buildStatus": {
             "anyOf": [
               {
@@ -4589,36 +3141,17 @@
                   "failed"
                 ]
               },
-              {
-                "type": "null"
-              }
+              { "type": "null" }
             ],
             "title": "Buildstatus"
           },
           "buildProgress": {
-            "anyOf": [
-              {
-                "type": "integer"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "integer" }, { "type": "null" }],
             "title": "Buildprogress"
           },
-          "name": {
-            "type": "string",
-            "title": "Name"
-          },
+          "name": { "type": "string", "title": "Name" },
           "command": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
             "title": "Command"
           },
           "commandArguments": {
@@ -4629,9 +3162,7 @@
                 },
                 "type": "array"
               },
-              {
-                "type": "null"
-              }
+              { "type": "null" }
             ],
             "title": "Commandarguments"
           },
@@ -4664,19 +3195,11 @@
       },
       "MasterImageCommandArgument": {
         "properties": {
-          "value": {
-            "type": "string",
-            "title": "Value"
-          },
+          "value": { "type": "string", "title": "Value" },
           "position": {
             "anyOf": [
-              {
-                "type": "string",
-                "enum": ["before", "after"]
-              },
-              {
-                "type": "null"
-              }
+              { "type": "string", "enum": ["before", "after"] },
+              { "type": "null" }
             ],
             "title": "Position"
           }
@@ -4687,27 +3210,11 @@
       },
       "Meta": {
         "properties": {
-          "count": {
-            "type": "integer",
-            "title": "Count"
-          },
-          "total": {
-            "type": "integer",
-            "title": "Total"
-          },
-          "limit": {
-            "type": "integer",
-            "title": "Limit"
-          },
+          "count": { "type": "integer", "title": "Count" },
+          "total": { "type": "integer", "title": "Total" },
+          "limit": { "type": "integer", "title": "Limit" },
           "offset": {
-            "anyOf": [
-              {
-                "type": "integer"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "integer" }, { "type": "null" }],
             "title": "Offset"
           }
         },
@@ -4719,15 +3226,11 @@
       "NetStatResponse": {
         "properties": {
           "data": {
-            "items": {
-              "$ref": "#/components/schemas/NetStatTotal"
-            },
+            "items": { "$ref": "#/components/schemas/NetStatTotal" },
             "type": "array",
             "title": "Data"
           },
-          "meta": {
-            "$ref": "#/components/schemas/Meta"
-          }
+          "meta": { "$ref": "#/components/schemas/Meta" }
         },
         "type": "object",
         "required": ["data", "meta"],
@@ -4740,26 +3243,11 @@
             "format": "date-time",
             "title": "Timestamp"
           },
-          "container": {
-            "type": "string",
-            "title": "Container"
-          },
-          "run_number": {
-            "type": "integer",
-            "title": "Run Number"
-          },
-          "pod": {
-            "type": "string",
-            "title": "Pod"
-          },
-          "bytes_in": {
-            "type": "integer",
-            "title": "Bytes In"
-          },
-          "bytes_out": {
-            "type": "integer",
-            "title": "Bytes Out"
-          }
+          "container": { "type": "string", "title": "Container" },
+          "run_number": { "type": "integer", "title": "Run Number" },
+          "pod": { "type": "string", "title": "Pod" },
+          "bytes_in": { "type": "integer", "title": "Bytes In" },
+          "bytes_out": { "type": "integer", "title": "Bytes Out" }
         },
         "type": "object",
         "required": [
@@ -4779,18 +3267,10 @@
             "format": "uuid",
             "title": "Analysis Id"
           },
-          "bytes_in": {
-            "type": "integer",
-            "title": "Bytes In"
-          },
-          "bytes_out": {
-            "type": "integer",
-            "title": "Bytes Out"
-          },
+          "bytes_in": { "type": "integer", "title": "Bytes In" },
+          "bytes_out": { "type": "integer", "title": "Bytes Out" },
           "runs": {
-            "items": {
-              "$ref": "#/components/schemas/NetStatRun"
-            },
+            "items": { "$ref": "#/components/schemas/NetStatRun" },
             "type": "array",
             "title": "Runs"
           }
@@ -4802,128 +3282,64 @@
       "Node": {
         "properties": {
           "externalName": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
             "title": "Externalname"
           },
           "hidden": {
-            "anyOf": [
-              {
-                "type": "boolean"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "boolean" }, { "type": "null" }],
             "title": "Hidden"
           },
-          "name": {
-            "type": "string",
-            "title": "Name"
-          },
+          "name": { "type": "string", "title": "Name" },
           "realmId": {
             "anyOf": [
-              {
-                "type": "string",
-                "format": "uuid"
-              },
-              {
-                "type": "null"
-              }
+              { "type": "string", "format": "uuid" },
+              { "type": "null" }
             ],
             "title": "Realmid"
           },
           "registryId": {
             "anyOf": [
-              {
-                "type": "string",
-                "format": "uuid"
-              },
-              {
-                "type": "null"
-              }
+              { "type": "string", "format": "uuid" },
+              { "type": "null" }
             ],
             "title": "Registryid"
           },
           "type": {
             "anyOf": [
-              {
-                "type": "string",
-                "enum": ["aggregator", "default"]
-              },
-              {
-                "type": "null"
-              }
+              { "type": "string", "enum": ["aggregator", "default"] },
+              { "type": "null" }
             ],
             "title": "Type"
           },
-          "id": {
-            "type": "string",
-            "format": "uuid",
-            "title": "Id"
-          },
+          "id": { "type": "string", "format": "uuid", "title": "Id" },
           "publicKey": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
             "title": "Publickey"
           },
-          "online": {
-            "type": "boolean",
-            "title": "Online"
-          },
+          "online": { "type": "boolean", "title": "Online" },
           "registry": {
             "anyOf": [
-              {
-                "$ref": "#/components/schemas/Registry"
-              },
-              {
-                "type": "null"
-              }
+              { "$ref": "#/components/schemas/Registry" },
+              { "type": "null" }
             ]
           },
           "registryProjectId": {
             "anyOf": [
-              {
-                "type": "string",
-                "format": "uuid"
-              },
-              {
-                "type": "null"
-              }
+              { "type": "string", "format": "uuid" },
+              { "type": "null" }
             ],
             "title": "Registryprojectid"
           },
           "registryProject": {
             "anyOf": [
-              {
-                "$ref": "#/components/schemas/RegistryProject"
-              },
-              {
-                "type": "null"
-              }
+              { "$ref": "#/components/schemas/RegistryProject" },
+              { "type": "null" }
             ]
           },
           "clientId": {
             "anyOf": [
-              {
-                "type": "string",
-                "format": "uuid"
-              },
-              {
-                "type": "null"
-              }
+              { "type": "string", "format": "uuid" },
+              { "type": "null" }
             ],
             "title": "Clientid"
           },
@@ -4970,34 +3386,14 @@
       },
       "PodLog": {
         "properties": {
-          "timestamp": {
-            "type": "string",
-            "title": "Timestamp"
-          },
-          "message": {
-            "type": "string",
-            "title": "Message"
-          },
+          "timestamp": { "type": "string", "title": "Timestamp" },
+          "message": { "type": "string", "title": "Message" },
           "level": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
             "title": "Level"
           },
           "stacktrace": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
             "title": "Stacktrace"
           }
         },
@@ -5010,30 +3406,17 @@
         "additionalProperties": {
           "$ref": "#/components/schemas/AnalysisStatus"
         },
-        "propertyNames": {
-          "format": "uuid"
-        },
+        "propertyNames": { "format": "uuid" },
         "type": "object",
         "title": "PodProgressResponse",
         "description": "Response with dynamic UUID keys and dynamic analysis keys with progress/status"
       },
       "PodResponse": {
         "additionalProperties": {
-          "items": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
+          "items": { "anyOf": [{ "type": "string" }, { "type": "null" }] },
           "type": "array"
         },
-        "propertyNames": {
-          "format": "uuid"
-        },
+        "propertyNames": { "format": "uuid" },
         "type": "object",
         "title": "PodResponse",
         "description": "Response with a list of running pods for a given analysis ID"
@@ -5056,64 +3439,28 @@
       "Project": {
         "properties": {
           "description": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
             "title": "Description"
           },
           "masterImageId": {
             "anyOf": [
-              {
-                "type": "string",
-                "format": "uuid"
-              },
-              {
-                "type": "null"
-              }
+              { "type": "string", "format": "uuid" },
+              { "type": "null" }
             ],
             "title": "Masterimageid"
           },
-          "name": {
-            "type": "string",
-            "title": "Name"
-          },
+          "name": { "type": "string", "title": "Name" },
           "displayName": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
             "title": "Displayname"
           },
-          "id": {
-            "type": "string",
-            "format": "uuid",
-            "title": "Id"
-          },
-          "analyses": {
-            "type": "integer",
-            "title": "Analyses"
-          },
-          "nodes": {
-            "type": "integer",
-            "title": "Nodes"
-          },
+          "id": { "type": "string", "format": "uuid", "title": "Id" },
+          "analyses": { "type": "integer", "title": "Analyses" },
+          "nodes": { "type": "integer", "title": "Nodes" },
           "masterImage": {
             "anyOf": [
-              {
-                "$ref": "#/components/schemas/MasterImage"
-              },
-              {
-                "type": "null"
-              }
+              { "$ref": "#/components/schemas/MasterImage" },
+              { "type": "null" }
             ]
           },
           "createdAt": {
@@ -5126,20 +3473,11 @@
             "format": "date-time",
             "title": "Updatedat"
           },
-          "realmId": {
-            "type": "string",
-            "format": "uuid",
-            "title": "Realmid"
-          },
+          "realmId": { "type": "string", "format": "uuid", "title": "Realmid" },
           "userId": {
             "anyOf": [
-              {
-                "type": "string",
-                "format": "uuid"
-              },
-              {
-                "type": "null"
-              }
+              { "type": "string", "format": "uuid" },
+              { "type": "null" }
             ],
             "title": "Userid"
           }
@@ -5162,42 +3500,22 @@
       },
       "ProjectNode": {
         "properties": {
-          "nodeId": {
-            "type": "string",
-            "format": "uuid",
-            "title": "Nodeid"
-          },
+          "nodeId": { "type": "string", "format": "uuid", "title": "Nodeid" },
           "projectId": {
             "type": "string",
             "format": "uuid",
             "title": "Projectid"
           },
-          "id": {
-            "type": "string",
-            "format": "uuid",
-            "title": "Id"
-          },
+          "id": { "type": "string", "format": "uuid", "title": "Id" },
           "approvalStatus": {
             "anyOf": [
-              {
-                "type": "string",
-                "enum": ["rejected", "approved"]
-              },
-              {
-                "type": "null"
-              }
+              { "type": "string", "enum": ["rejected", "approved"] },
+              { "type": "null" }
             ],
             "title": "Approvalstatus"
           },
           "comment": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
             "title": "Comment"
           },
           "createdAt": {
@@ -5212,22 +3530,14 @@
           },
           "node": {
             "anyOf": [
-              {
-                "$ref": "#/components/schemas/Node"
-              },
-              {
-                "type": "null"
-              }
+              { "$ref": "#/components/schemas/Node" },
+              { "type": "null" }
             ]
           },
           "project": {
             "anyOf": [
-              {
-                "$ref": "#/components/schemas/Project"
-              },
-              {
-                "type": "null"
-              }
+              { "$ref": "#/components/schemas/Project" },
+              { "type": "null" }
             ]
           },
           "projectRealmId": {
@@ -5263,41 +3573,17 @@
       },
       "Registry": {
         "properties": {
-          "name": {
-            "type": "string",
-            "title": "Name"
-          },
-          "host": {
-            "type": "string",
-            "title": "Host"
-          },
+          "name": { "type": "string", "title": "Name" },
+          "host": { "type": "string", "title": "Host" },
           "accountName": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
             "title": "Accountname"
           },
           "accountSecret": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
             "title": "Accountsecret"
           },
-          "id": {
-            "type": "string",
-            "format": "uuid",
-            "title": "Id"
-          },
+          "id": { "type": "string", "format": "uuid", "title": "Id" },
           "createdAt": {
             "type": "string",
             "format": "date-time",
@@ -5322,10 +3608,7 @@
       },
       "RegistryProject": {
         "properties": {
-          "name": {
-            "type": "string",
-            "title": "Name"
-          },
+          "name": { "type": "string", "title": "Name" },
           "type": {
             "type": "string",
             "enum": [
@@ -5343,105 +3626,44 @@
             "format": "uuid",
             "title": "Registryid"
           },
-          "externalName": {
-            "type": "string",
-            "title": "Externalname"
-          },
+          "externalName": { "type": "string", "title": "Externalname" },
           "accountName": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
             "title": "Accountname"
           },
           "accountSecret": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
             "title": "Accountsecret"
           },
-          "id": {
-            "type": "string",
-            "format": "uuid",
-            "title": "Id"
-          },
-          "public": {
-            "type": "boolean",
-            "title": "Public"
-          },
+          "id": { "type": "string", "format": "uuid", "title": "Id" },
+          "public": { "type": "boolean", "title": "Public" },
           "externalId": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
             "title": "Externalid"
           },
           "accountId": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
             "title": "Accountid"
           },
           "webhookName": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
             "title": "Webhookname"
           },
           "webhookExists": {
-            "anyOf": [
-              {
-                "type": "boolean"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "boolean" }, { "type": "null" }],
             "title": "Webhookexists"
           },
           "realmId": {
             "anyOf": [
-              {
-                "type": "string",
-                "format": "uuid"
-              },
-              {
-                "type": "null"
-              }
+              { "type": "string", "format": "uuid" },
+              { "type": "null" }
             ],
             "title": "Realmid"
           },
           "registry": {
             "anyOf": [
-              {
-                "$ref": "#/components/schemas/Registry"
-              },
-              {
-                "type": "null"
-              }
+              { "$ref": "#/components/schemas/Registry" },
+              { "type": "null" }
             ]
           },
           "createdAt": {
@@ -5477,14 +3699,7 @@
       "Route": {
         "properties": {
           "created_at": {
-            "anyOf": [
-              {
-                "type": "integer"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "integer" }, { "type": "null" }],
             "title": "Created At",
             "description": "Unix epoch when the resource was created."
           },
@@ -5496,208 +3711,106 @@
                 },
                 "type": "array"
               },
-              {
-                "type": "null"
-              }
+              { "type": "null" }
             ],
             "title": "Destinations",
             "description": "A list of IP destinations of incoming connections that match this route when using stream routing. Each entry is an object with fields \"ip\" (optionally in CIDR range notation) and/or \"port\"."
           },
           "headers": {
             "anyOf": [
-              {
-                "additionalProperties": true,
-                "type": "object"
-              },
-              {
-                "type": "null"
-              }
+              { "additionalProperties": true, "type": "object" },
+              { "type": "null" }
             ],
             "title": "Headers",
             "description": "One or more lists of values indexed by header name that will cause this route to match if present in the request. The `Host` header cannot be used with this hosts should be specified using the `hosts` attribute. When `headers` contains only one value and that value starts with the special prefix `~*`, the value is interpreted as a regular expression."
           },
           "hosts": {
             "anyOf": [
-              {
-                "items": {
-                  "type": "string"
-                },
-                "type": "array"
-              },
-              {
-                "type": "null"
-              }
+              { "items": { "type": "string" }, "type": "array" },
+              { "type": "null" }
             ],
             "title": "Hosts",
             "description": "A list of domain names that match this route. Note that the hosts value is case sensitive."
           },
           "https_redirect_status_code": {
-            "anyOf": [
-              {
-                "type": "integer"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "integer" }, { "type": "null" }],
             "title": "Https Redirect Status Code",
             "description": "The status code Kong responds with when all properties of a route match except the protocol i.e. if the protocol of the request is `HTTP` instead of `HTTPS`. `Location` header is injected by Kong if the field is set to 301, 302, 307 or 308. This config applies only if the route is configured to only accept the `https` protocol.",
             "default": 426
           },
           "id": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
             "title": "Id"
           },
           "methods": {
             "anyOf": [
-              {
-                "items": {
-                  "type": "string"
-                },
-                "type": "array"
-              },
-              {
-                "type": "null"
-              }
+              { "items": { "type": "string" }, "type": "array" },
+              { "type": "null" }
             ],
             "title": "Methods",
             "description": "A list of HTTP methods that match this route."
           },
           "name": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
             "title": "Name",
             "description": "The name of the route. Route names must be unique, and they are case sensitive. For example, there can be two different routes named \"test\" and \"Test\"."
           },
           "path_handling": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
             "title": "Path Handling",
             "description": "Controls how the service path, route path and requested path are combined when sending a request to the upstream. See above for a detailed description of each behavior.",
             "default": "v0"
           },
           "paths": {
             "anyOf": [
-              {
-                "items": {
-                  "type": "string"
-                },
-                "type": "array"
-              },
-              {
-                "type": "null"
-              }
+              { "items": { "type": "string" }, "type": "array" },
+              { "type": "null" }
             ],
             "title": "Paths",
             "description": "A list of paths that match this route."
           },
           "preserve_host": {
-            "anyOf": [
-              {
-                "type": "boolean"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "boolean" }, { "type": "null" }],
             "title": "Preserve Host",
             "description": "When matching a route via one of the `hosts` domain names, use the request `Host` header in the upstream request headers. If set to `false`, the upstream `Host` header will be that of the services `host`.",
             "default": false
           },
           "protocols": {
             "anyOf": [
-              {
-                "items": {
-                  "type": "string"
-                },
-                "type": "array"
-              },
-              {
-                "type": "null"
-              }
+              { "items": { "type": "string" }, "type": "array" },
+              { "type": "null" }
             ],
             "title": "Protocols",
             "description": "An array of the protocols this route should allow. See the [route Object](#route-object) section for a list of accepted protocols. When set to only `\"https\"`, HTTP requests are answered with an upgrade error. When set to only `\"http\"`, HTTPS requests are answered with an error."
           },
           "regex_priority": {
-            "anyOf": [
-              {
-                "type": "integer"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "integer" }, { "type": "null" }],
             "title": "Regex Priority",
             "description": "A number used to choose which route resolves a given request when several routes match it using regexes simultaneously. When two routes match the path and have the same `regex_priority`, the older one (lowest `created_at`) is used. Note that the priority for non-regex routes is different (longer non-regex routes are matched before shorter ones).",
             "default": 0
           },
           "request_buffering": {
-            "anyOf": [
-              {
-                "type": "boolean"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "boolean" }, { "type": "null" }],
             "title": "Request Buffering",
             "description": "Whether to enable request body buffering or not. With HTTP 1.1, it may make sense to turn this off on services that receive data with chunked transfer encoding.",
             "default": true
           },
           "response_buffering": {
-            "anyOf": [
-              {
-                "type": "boolean"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "boolean" }, { "type": "null" }],
             "title": "Response Buffering",
             "description": "Whether to enable response body buffering or not. With HTTP 1.1, it may make sense to turn this off on services that send data with chunked transfer encoding.",
             "default": true
           },
           "service": {
             "anyOf": [
-              {
-                "$ref": "#/components/schemas/RouteService"
-              },
-              {
-                "type": "null"
-              }
+              { "$ref": "#/components/schemas/RouteService" },
+              { "type": "null" }
             ]
           },
           "snis": {
             "anyOf": [
-              {
-                "items": {
-                  "type": "string"
-                },
-                "type": "array"
-              },
-              {
-                "type": "null"
-              }
+              { "items": { "type": "string" }, "type": "array" },
+              { "type": "null" }
             ],
             "title": "Snis",
             "description": "A list of SNIs that match this route when using stream routing."
@@ -5710,50 +3823,27 @@
                 },
                 "type": "array"
               },
-              {
-                "type": "null"
-              }
+              { "type": "null" }
             ],
             "title": "Sources",
             "description": "A list of IP sources of incoming connections that match this route when using stream routing. Each entry is an object with fields \"ip\" (optionally in CIDR range notation) and/or \"port\"."
           },
           "strip_path": {
-            "anyOf": [
-              {
-                "type": "boolean"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "boolean" }, { "type": "null" }],
             "title": "Strip Path",
             "description": "When matching a route via one of the `paths`, strip the matching prefix from the upstream request URL.",
             "default": true
           },
           "tags": {
             "anyOf": [
-              {
-                "items": {
-                  "type": "string"
-                },
-                "type": "array"
-              },
-              {
-                "type": "null"
-              }
+              { "items": { "type": "string" }, "type": "array" },
+              { "type": "null" }
             ],
             "title": "Tags",
             "description": "An optional set of strings associated with the route for grouping and filtering."
           },
           "updated_at": {
-            "anyOf": [
-              {
-                "type": "integer"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "integer" }, { "type": "null" }],
             "title": "Updated At",
             "description": "Unix epoch when the resource was last updated."
           }
@@ -5764,15 +3854,7 @@
       },
       "RouteDestinationsInner": {
         "properties": {
-          "default": {
-            "anyOf": [
-              {},
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Default"
-          }
+          "default": { "anyOf": [{}, { "type": "null" }], "title": "Default" }
         },
         "type": "object",
         "title": "RouteDestinationsInner",
@@ -5781,14 +3863,7 @@
       "RouteService": {
         "properties": {
           "id": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
             "title": "Id"
           }
         },
@@ -5798,21 +3873,14 @@
       },
       "RunLogs": {
         "properties": {
-          "run_number": {
-            "type": "integer",
-            "title": "Run Number"
-          },
+          "run_number": { "type": "integer", "title": "Run Number" },
           "nginx_logs": {
-            "items": {
-              "$ref": "#/components/schemas/PodLog"
-            },
+            "items": { "$ref": "#/components/schemas/PodLog" },
             "type": "array",
             "title": "Nginx Logs"
           },
           "analysis_logs": {
-            "items": {
-              "$ref": "#/components/schemas/PodLog"
-            },
+            "items": { "$ref": "#/components/schemas/PodLog" },
             "type": "array",
             "title": "Analysis Logs"
           }
@@ -5842,14 +3910,7 @@
             "default": "us-east-1"
           },
           "bucket_name": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
             "title": "Bucket Name"
           },
           "timeout": {
@@ -5858,14 +3919,7 @@
             "default": 100000
           },
           "strip_path_pattern": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
             "title": "Strip Path Pattern"
           }
         },
@@ -5878,238 +3932,108 @@
         "properties": {
           "ca_certificates": {
             "anyOf": [
-              {
-                "items": {
-                  "type": "string"
-                },
-                "type": "array"
-              },
-              {
-                "type": "null"
-              }
+              { "items": { "type": "string" }, "type": "array" },
+              { "type": "null" }
             ],
             "title": "Ca Certificates",
             "description": "Array of `CA Certificate` object UUIDs that are used to build the trust store while verifying upstream server's TLS certificate. If set to `null` when Nginx default is respected. If default CA list in Nginx are not specified and TLS verification is enabled, then handshake with upstream server will always fail (because no CA are trusted)."
           },
           "client_certificate": {
             "anyOf": [
-              {
-                "$ref": "#/components/schemas/ServiceClientCertificate"
-              },
-              {
-                "type": "null"
-              }
+              { "$ref": "#/components/schemas/ServiceClientCertificate" },
+              { "type": "null" }
             ]
           },
           "connect_timeout": {
-            "anyOf": [
-              {
-                "type": "integer"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "integer" }, { "type": "null" }],
             "title": "Connect Timeout",
             "description": "The timeout in milliseconds for establishing a connection to the upstream server.",
             "default": 60000
           },
           "created_at": {
-            "anyOf": [
-              {
-                "type": "integer"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "integer" }, { "type": "null" }],
             "title": "Created At",
             "description": "Unix epoch when the resource was created."
           },
           "enabled": {
-            "anyOf": [
-              {
-                "type": "boolean"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "boolean" }, { "type": "null" }],
             "title": "Enabled",
             "description": "Whether the service is active. If set to `false`, the proxy behavior will be as if any routes attached to it do not exist (404).",
             "default": true
           },
           "host": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
             "title": "Host",
             "description": "The host of the upstream server. Note that the host value is case sensitive."
           },
           "id": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
             "title": "Id"
           },
           "name": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
             "title": "Name",
             "description": "The service name."
           },
           "path": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
             "title": "Path",
             "description": "The path to be used in requests to the upstream server."
           },
           "port": {
-            "anyOf": [
-              {
-                "type": "integer"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "integer" }, { "type": "null" }],
             "title": "Port",
             "description": "The upstream server port.",
             "default": 80
           },
           "protocol": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
             "title": "Protocol",
             "description": "The protocol used to communicate with the upstream.",
             "default": "http"
           },
           "read_timeout": {
-            "anyOf": [
-              {
-                "type": "integer"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "integer" }, { "type": "null" }],
             "title": "Read Timeout",
             "description": "The timeout in milliseconds between two successive read operations for transmitting a request to the upstream server.",
             "default": 60000
           },
           "retries": {
-            "anyOf": [
-              {
-                "type": "integer"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "integer" }, { "type": "null" }],
             "title": "Retries",
             "description": "The number of retries to execute upon failure to proxy.",
             "default": 5
           },
           "tags": {
             "anyOf": [
-              {
-                "items": {
-                  "type": "string"
-                },
-                "type": "array"
-              },
-              {
-                "type": "null"
-              }
+              { "items": { "type": "string" }, "type": "array" },
+              { "type": "null" }
             ],
             "title": "Tags",
             "description": "An optional set of strings associated with the service for grouping and filtering."
           },
           "tls_verify": {
-            "anyOf": [
-              {
-                "type": "boolean"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "boolean" }, { "type": "null" }],
             "title": "Tls Verify",
             "description": "Whether to enable verification of upstream server TLS certificate. If set to `null`, then the Nginx default is respected."
           },
           "tls_verify_depth": {
-            "anyOf": [
-              {
-                "type": "integer"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "integer" }, { "type": "null" }],
             "title": "Tls Verify Depth",
             "description": "Maximum depth of chain while verifying Upstream server's TLS certificate. If set to `null`, then the Nginx default is respected.'"
           },
           "updated_at": {
-            "anyOf": [
-              {
-                "type": "integer"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "integer" }, { "type": "null" }],
             "title": "Updated At",
             "description": "Unix epoch when the resource was last updated."
           },
           "url": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
             "title": "Url",
             "description": "Helper field to set `protocol`, `host`, `port` and `path` using a URL. This field is write-only and is not returned in responses."
           },
           "write_timeout": {
-            "anyOf": [
-              {
-                "type": "integer"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "integer" }, { "type": "null" }],
             "title": "Write Timeout",
             "description": "The timeout in milliseconds between two successive write operations for transmitting a request to the upstream server.",
             "default": 60000
@@ -6128,14 +4052,7 @@
       "ServiceClientCertificate": {
         "properties": {
           "id": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
             "title": "Id"
           }
         },
@@ -6157,38 +4074,15 @@
             "title": "End",
             "description": "Exclusive end of the slice"
           },
-          "total": {
-            "type": "integer",
-            "title": "Total"
-          },
-          "successful": {
-            "type": "integer",
-            "title": "Successful"
-          },
-          "failed": {
-            "type": "integer",
-            "title": "Failed"
-          },
+          "total": { "type": "integer", "title": "Total" },
+          "successful": { "type": "integer", "title": "Successful" },
+          "failed": { "type": "integer", "title": "Failed" },
           "max_latency_ms": {
-            "anyOf": [
-              {
-                "type": "number"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "number" }, { "type": "null" }],
             "title": "Max Latency Ms"
           },
           "avg_latency_ms": {
-            "anyOf": [
-              {
-                "type": "number"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "number" }, { "type": "null" }],
             "title": "Avg Latency Ms"
           },
           "worst_status": {
@@ -6196,14 +4090,7 @@
             "description": "ERROR when any check in the slice failed, otherwise OK"
           },
           "message": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
             "title": "Message",
             "description": "Error text of the earliest failed check in the slice, if any"
           }
@@ -6228,38 +4115,17 @@
             "description": "Whether health checks are being recorded to Postgres"
           },
           "monitoring_detail": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
             "title": "Monitoring Detail",
             "description": "Why monitoring is disabled, if applicable"
           },
           "interval_seconds": {
-            "anyOf": [
-              {
-                "type": "integer"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "integer" }, { "type": "null" }],
             "title": "Interval Seconds",
             "description": "How often the services are probed"
           },
           "retention_days": {
-            "anyOf": [
-              {
-                "type": "integer"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "integer" }, { "type": "null" }],
             "title": "Retention Days",
             "description": "How long recorded checks are kept"
           },
@@ -6268,11 +4134,7 @@
             "format": "date-time",
             "title": "Start"
           },
-          "end": {
-            "type": "string",
-            "format": "date-time",
-            "title": "End"
-          },
+          "end": { "type": "string", "format": "date-time", "title": "End" },
           "services": {
             "additionalProperties": {
               "$ref": "#/components/schemas/ServiceHealthSummary"
@@ -6293,51 +4155,23 @@
             "format": "date-time",
             "title": "Checked At"
           },
-          "status": {
-            "$ref": "#/components/schemas/ServiceCheckStatus"
-          },
+          "status": { "$ref": "#/components/schemas/ServiceCheckStatus" },
           "status_code": {
-            "anyOf": [
-              {
-                "type": "integer"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "integer" }, { "type": "null" }],
             "title": "Status Code"
           },
           "latency_ms": {
-            "anyOf": [
-              {
-                "type": "number"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "number" }, { "type": "null" }],
             "title": "Latency Ms"
           },
           "message": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
             "title": "Message"
           },
           "sweep_id": {
             "anyOf": [
-              {
-                "type": "string",
-                "format": "uuid"
-              },
-              {
-                "type": "null"
-              }
+              { "type": "string", "format": "uuid" },
+              { "type": "null" }
             ],
             "title": "Sweep Id",
             "description": "Identifies the probe cycle this check belongs to, shared by every service checked at the same time"
@@ -6352,26 +4186,16 @@
         "properties": {
           "interval": {
             "anyOf": [
-              {
-                "type": "integer",
-                "exclusiveMinimum": 0.0
-              },
-              {
-                "type": "null"
-              }
+              { "type": "integer", "exclusiveMinimum": 0.0 },
+              { "type": "null" }
             ],
             "title": "Interval",
             "default": 60
           },
           "retention_days": {
             "anyOf": [
-              {
-                "type": "integer",
-                "exclusiveMinimum": 0.0
-              },
-              {
-                "type": "null"
-              }
+              { "type": "integer", "exclusiveMinimum": 0.0 },
+              { "type": "null" }
             ],
             "title": "Retention Days",
             "default": 30
@@ -6394,26 +4218,12 @@
             "description": "DISABLED means the service is not being monitored"
           },
           "url": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
             "title": "Url",
             "description": "Health endpoint that is probed"
           },
           "detail": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
             "title": "Detail",
             "description": "Why the service is not being monitored, if applicable"
           },
@@ -6433,91 +4243,40 @@
             "default": 0
           },
           "uptime_percentage": {
-            "anyOf": [
-              {
-                "type": "number"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "number" }, { "type": "null" }],
             "title": "Uptime Percentage"
           },
           "min_latency_ms": {
-            "anyOf": [
-              {
-                "type": "number"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "number" }, { "type": "null" }],
             "title": "Min Latency Ms"
           },
           "avg_latency_ms": {
-            "anyOf": [
-              {
-                "type": "number"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "number" }, { "type": "null" }],
             "title": "Avg Latency Ms"
           },
           "max_latency_ms": {
-            "anyOf": [
-              {
-                "type": "number"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "number" }, { "type": "null" }],
             "title": "Max Latency Ms"
           },
           "last_status": {
             "anyOf": [
-              {
-                "$ref": "#/components/schemas/ServiceCheckStatus"
-              },
-              {
-                "type": "null"
-              }
+              { "$ref": "#/components/schemas/ServiceCheckStatus" },
+              { "type": "null" }
             ]
           },
           "last_status_code": {
-            "anyOf": [
-              {
-                "type": "integer"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "integer" }, { "type": "null" }],
             "title": "Last Status Code"
           },
           "last_checked_at": {
             "anyOf": [
-              {
-                "type": "string",
-                "format": "date-time"
-              },
-              {
-                "type": "null"
-              }
+              { "type": "string", "format": "date-time" },
+              { "type": "null" }
             ],
             "title": "Last Checked At"
           },
           "last_error": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
             "title": "Last Error"
           },
           "checks_returned": {
@@ -6527,17 +4286,13 @@
             "default": 0
           },
           "checks": {
-            "items": {
-              "$ref": "#/components/schemas/ServiceHealthPoint"
-            },
+            "items": { "$ref": "#/components/schemas/ServiceHealthPoint" },
             "type": "array",
             "title": "Checks",
             "description": "Raw datapoints in the timeframe, newest first, capped by the limit parameter"
           },
           "buckets": {
-            "items": {
-              "$ref": "#/components/schemas/ServiceHealthBucket"
-            },
+            "items": { "$ref": "#/components/schemas/ServiceHealthBucket" },
             "type": "array",
             "title": "Buckets",
             "description": "Individual aggregates, only present when resolution is defined"
@@ -6557,39 +4312,18 @@
       "ServiceRequest": {
         "properties": {
           "name": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
             "title": "Name",
             "description": "The service name. "
           },
           "retries": {
-            "anyOf": [
-              {
-                "type": "integer"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "integer" }, { "type": "null" }],
             "title": "Retries",
             "description": "The number of retries to execute upon failure to proxy. Default:`5`. ",
             "default": 5
           },
           "protocol": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
             "title": "Protocol",
             "default": "http"
           },
@@ -6599,71 +4333,33 @@
             "description": "The host of the upstream server. Note that the host value is case sensitive. "
           },
           "port": {
-            "anyOf": [
-              {
-                "type": "integer"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "integer" }, { "type": "null" }],
             "title": "Port",
             "default": 80
           },
-          "path": {
-            "type": "string",
-            "title": "Path"
-          },
+          "path": { "type": "string", "title": "Path" },
           "connect_timeout": {
-            "anyOf": [
-              {
-                "type": "integer"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "integer" }, { "type": "null" }],
             "title": "Connect Timeout",
             "description": "The timeout in milliseconds for establishing a connection to the upstream server.",
             "default": 6000
           },
           "write_timeout": {
-            "anyOf": [
-              {
-                "type": "integer"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "integer" }, { "type": "null" }],
             "title": "Write Timeout",
             "description": "The timeout in milliseconds between two successive write operations for transmitting a request to the upstream server. Default: `60000`. ",
             "default": 6000
           },
           "read_timeout": {
-            "anyOf": [
-              {
-                "type": "integer"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "integer" }, { "type": "null" }],
             "title": "Read Timeout",
             "description": "The timeout in milliseconds between two successive read operations for transmitting a request to the upstream server. Default: `60000`. ",
             "default": 6000
           },
           "tags": {
             "anyOf": [
-              {
-                "items": {
-                  "type": "string"
-                },
-                "type": "array"
-              },
-              {
-                "type": "null"
-              }
+              { "items": { "type": "string" }, "type": "array" },
+              { "type": "null" }
             ],
             "title": "Tags",
             "description": "An optional set of strings associated with the service for grouping and filtering. "
@@ -6673,53 +4369,26 @@
               {
                 "$ref": "#/components/schemas/CreateServiceRequestClientCertificate"
               },
-              {
-                "type": "null"
-              }
+              { "type": "null" }
             ]
           },
           "tls_verify": {
-            "anyOf": [
-              {
-                "type": "boolean"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "boolean" }, { "type": "null" }],
             "title": "Tls Verify"
           },
           "tls_verify_depth": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
             "title": "Tls Verify Depth",
             "description": "Maximum depth of chain while verifying Upstream server's TLS certificate. If set to null, then the Nginx default is respected. Default: null. "
           },
           "ca_certificates": {
             "anyOf": [
-              {
-                "items": {
-                  "type": "string"
-                },
-                "type": "array"
-              },
-              {
-                "type": "null"
-              }
+              { "items": { "type": "string" }, "type": "array" },
+              { "type": "null" }
             ],
             "title": "Ca Certificates"
           },
-          "enabled": {
-            "type": "boolean",
-            "title": "Enabled",
-            "default": true
-          }
+          "enabled": { "type": "boolean", "title": "Enabled", "default": true }
         },
         "type": "object",
         "required": ["host", "path"],
@@ -6744,7 +4413,6 @@
       "ServiceTag": {
         "type": "string",
         "enum": [
-          "Auth",
           "Autostart",
           "Kong Cleanup",
           "Logs",
@@ -6765,85 +4433,26 @@
       "StatusOnlyResponse": {
         "additionalProperties": {
           "anyOf": [
-            {
-              "$ref": "#/components/schemas/PodStatus"
-            },
-            {
-              "type": "null"
-            }
+            { "$ref": "#/components/schemas/PodStatus" },
+            { "type": "null" }
           ]
         },
-        "propertyNames": {
-          "format": "uuid"
-        },
+        "propertyNames": { "format": "uuid" },
         "type": "object",
         "title": "StatusOnlyResponse",
         "description": "Response with dynamic UUID keys and dynamic analysis keys"
       },
-      "Token": {
-        "properties": {
-          "access_token": {
-            "type": "string",
-            "title": "Access Token"
-          },
-          "token_type": {
-            "type": "string",
-            "title": "Token Type"
-          },
-          "expires_in": {
-            "type": "integer",
-            "title": "Expires In"
-          },
-          "refresh_token": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Refresh Token"
-          },
-          "refresh_expires_in": {
-            "anyOf": [
-              {
-                "type": "integer"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Refresh Expires In"
-          }
-        },
-        "type": "object",
-        "required": ["access_token", "token_type", "expires_in"],
-        "title": "Token",
-        "description": "IDP token model."
-      },
       "UserSettings": {
         "properties": {
           "require_data_store": {
-            "anyOf": [
-              {
-                "type": "boolean"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "anyOf": [{ "type": "boolean" }, { "type": "null" }],
             "title": "Require Data Store",
             "default": true
           },
           "autostart": {
             "anyOf": [
-              {
-                "$ref": "#/components/schemas/AutostartSettings"
-              },
-              {
-                "type": "null"
-              }
+              { "$ref": "#/components/schemas/AutostartSettings" },
+              { "type": "null" }
             ],
             "default": {
               "enabled": false,
@@ -6854,30 +4463,17 @@
           },
           "kong_cleanup": {
             "anyOf": [
-              {
-                "$ref": "#/components/schemas/KongCleanupSettings"
-              },
-              {
-                "type": "null"
-              }
+              { "$ref": "#/components/schemas/KongCleanupSettings" },
+              { "type": "null" }
             ],
-            "default": {
-              "interval": 600
-            }
+            "default": { "interval": 600 }
           },
           "service_health": {
             "anyOf": [
-              {
-                "$ref": "#/components/schemas/ServiceHealthSettings"
-              },
-              {
-                "type": "null"
-              }
+              { "$ref": "#/components/schemas/ServiceHealthSettings" },
+              { "type": "null" }
             ],
-            "default": {
-              "interval": 60,
-              "retention_days": 30
-            }
+            "default": { "interval": 60, "retention_days": 30 }
           }
         },
         "type": "object",
@@ -6887,34 +4483,14 @@
       "ValidationError": {
         "properties": {
           "loc": {
-            "items": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "integer"
-                }
-              ]
-            },
+            "items": { "anyOf": [{ "type": "string" }, { "type": "integer" }] },
             "type": "array",
             "title": "Location"
           },
-          "msg": {
-            "type": "string",
-            "title": "Message"
-          },
-          "type": {
-            "type": "string",
-            "title": "Error Type"
-          },
-          "input": {
-            "title": "Input"
-          },
-          "ctx": {
-            "type": "object",
-            "title": "Context"
-          }
+          "msg": { "type": "string", "title": "Message" },
+          "type": { "type": "string", "title": "Error Type" },
+          "input": { "title": "Input" },
+          "ctx": { "type": "object", "title": "Context" }
         },
         "type": "object",
         "required": ["loc", "msg", "type"],
@@ -6924,20 +4500,13 @@
     "securitySchemes": {
       "JWT": {
         "type": "http",
-        "description": "Pass a valid JWT here for authentication. Can be obtained from /token endpoint.",
+        "description": "Pass a valid JWT from the IDP for authentication.",
         "scheme": "bearer"
       }
     }
   },
   "tags": [
-    {
-      "name": "Auth",
-      "description": "Endpoints for authorization specific tasks."
-    },
-    {
-      "name": "Logs",
-      "description": "Retrieval of logs and events."
-    },
+    { "name": "Logs", "description": "Retrieval of logs and events." },
     {
       "name": "Hub",
       "description": "Gateway endpoints for the central Hub service."
