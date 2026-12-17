@@ -8,3 +8,6 @@ allowBuilds:
   msw: true
   unrs-resolver: false
   vue-demi: true
+
+overrides:
+  vite: '>=8.4.4'
