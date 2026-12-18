@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import {
   fetchAllAnalysisNodes,
+  fetchAllProjectNodes,
   fetchDataStoreProjectIds,
   fetchExecutionStatuses,
   mergeExecutionStatuses,
@@ -71,6 +72,58 @@ describe("fetchAllAnalysisNodes", () => {
     const result = await fetchAllAnalysisNodes(hubApi);
     expect(result.nodes).toHaveLength(39 * 50 + 10);
     expect(result.truncated).toBe(false);
+  });
+});
+
+describe("fetchAllProjectNodes", () => {
+  const projectPage = (start: number, size: number) =>
+    Array.from({ length: size }, (_, i) => ({ id: `n-${start + i}` }));
+
+  it("requests pages until a short one arrives", async () => {
+    const hubApi = vi
+      .fn()
+      .mockResolvedValueOnce(projectPage(0, 50))
+      .mockResolvedValueOnce(projectPage(50, 50))
+      .mockResolvedValueOnce(projectPage(100, 3));
+
+    const nodes = await fetchAllProjectNodes(hubApi);
+
+    expect(nodes).toEqual(projectPage(0, 103));
+    expect(hubApi.mock.calls.map(([url, opts]) => [url, opts.query])).toEqual(
+      [0, 50, 100].map((offset) => [
+        "/project-nodes",
+        {
+          include: "project",
+          sort: "-updatedAt",
+          page: { offset, limit: 50 },
+        },
+      ]),
+    );
+  });
+
+  it("drops rows repeated because the list shifted between pages", async () => {
+    const hubApi = vi
+      .fn()
+      .mockResolvedValueOnce(projectPage(0, 50))
+      .mockResolvedValueOnce(projectPage(49, 5));
+
+    expect(await fetchAllProjectNodes(hubApi)).toEqual(projectPage(0, 54));
+  });
+
+  it("stops when a full page holds nothing new", async () => {
+    const hubApi = vi.fn().mockResolvedValue(projectPage(0, 50));
+
+    expect(await fetchAllProjectNodes(hubApi)).toHaveLength(50);
+    expect(hubApi).toHaveBeenCalledTimes(2);
+  });
+
+  it("rejects rather than returning a partial list", async () => {
+    const hubApi = vi
+      .fn()
+      .mockResolvedValueOnce(projectPage(0, 50))
+      .mockRejectedValueOnce(new Error("boom"));
+
+    await expect(fetchAllProjectNodes(hubApi)).rejects.toThrow("boom");
   });
 });
 

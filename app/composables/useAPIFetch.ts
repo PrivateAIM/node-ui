@@ -2,11 +2,19 @@ import type {
   AnalysisNode,
   ListServices,
   Project,
-  ProjectNode,
   ServiceHealthHistory,
 } from "~/services/Api";
 
-import { useFetch, type UseFetchOptions, useNuxtApp } from "nuxt/app";
+import {
+  useAsyncData,
+  useFetch,
+  type UseFetchOptions,
+  useNuxtApp,
+} from "nuxt/app";
+import {
+  fetchAllProjectNodes,
+  type HubFetch,
+} from "~/utils/project-analysis-data";
 
 export function useAPIFetch<T>(
   request: string | (() => string),
@@ -41,15 +49,9 @@ export function getServiceHealthHistory(
 }
 
 // Hub endpoints
-export function getProjectNodes(opts?) {
-  return useAPIFetch<ProjectNode[]>("/project-nodes", {
-    ...opts,
-    method: "GET",
-    query: {
-      include: "project",
-      sort: "-updatedAt",
-    },
-  });
+export function getProjectNodes() {
+  const hubApi = useNuxtApp().$hubApi as unknown as HubFetch;
+  return useAsyncData("project-nodes", () => fetchAllProjectNodes(hubApi));
 }
 
 export function getProjects(opts?) {

@@ -3,6 +3,7 @@ import {
   type ListRoutes,
   type PodProgressResponse,
   PodStatus,
+  type ProjectNode,
   type Route,
 } from "~/services/Api";
 import { parseKongTags } from "~/utils/parse-kong-tags";
@@ -59,6 +60,32 @@ export async function fetchAllAnalysisNodes(
   }
 
   return { nodes: allNodes, truncated, incomplete };
+}
+
+// Fetch every project for this node
+export async function fetchAllProjectNodes(
+  hubApi: HubFetch,
+): Promise<ProjectNode[]> {
+  const nodesById = new Map<string, ProjectNode>();
+
+  for (let offset = 0; ; offset += PAGE_LIMIT) {
+    const page = (await hubApi("/project-nodes", {
+      method: "GET",
+      query: {
+        include: "project",
+        sort: "-updatedAt",
+        page: { offset, limit: PAGE_LIMIT },
+      },
+    })) as ProjectNode[];
+
+    // Rows can repeat if a project is updated between requests
+    const knownCount = nodesById.size;
+    page.forEach((node) => nodesById.set(node.id, node));
+
+    if (page.length < PAGE_LIMIT || nodesById.size === knownCount) break;
+  }
+
+  return [...nodesById.values()];
 }
 
 interface DataStoreProjectIdsResult {
