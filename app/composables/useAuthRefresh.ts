@@ -67,7 +67,7 @@ export const useAuthRefresh = () => {
     const expiryTime = exp * 1000;
     const timeUntilExpiry = expiryTime - Date.now(); // Time in ms
 
-    return timeUntilExpiry < bufferSeconds * 1000 && timeUntilExpiry > 0;
+    return timeUntilExpiry < bufferSeconds * 1000;
   };
 
   return {

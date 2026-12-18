@@ -80,11 +80,11 @@ describe("useAuthRefresh", () => {
       expect(shouldRefreshToken(120)).toBe(true); // 120s buffer → 60s < 120s
     });
 
-    it("returns false when token has already expired", () => {
+    it("returns true when token has already expired", () => {
       const pastExpiry = Math.floor(Date.now() / 1000) - 10; // 10s ago
       mockAuthAs("authenticated", pastExpiry);
       const { shouldRefreshToken } = useAuthRefresh();
-      expect(shouldRefreshToken()).toBe(false);
+      expect(shouldRefreshToken()).toBe(true);
     });
 
     it("respects a custom bufferSeconds argument", () => {

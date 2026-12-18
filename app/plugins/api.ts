@@ -43,7 +43,12 @@ export default defineNuxtPlugin(() => {
     baseURL: baseUrl,
     timeout: 60000, // matches HA
     async onRequest({ options }) {
-      let sessionData = await getSession();
+      // Cache session data
+      let sessionData = data.value;
+      if (!sessionData || sessionData.error) {
+        await getSession();
+        sessionData = data.value;
+      }
 
       if (sessionData?.error) {
         await signIn(idpProvider);
