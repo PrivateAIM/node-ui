@@ -24,6 +24,7 @@ export enum ServiceTag {
   Kong = "Kong",
   Meta = "Meta",
   Node = "Node",
+  NodeStatus = "Node Status",
   PodOrc = "PodOrc",
   Storage = "Storage",
   IDP = "IDP",
@@ -272,7 +273,7 @@ export interface Analysis {
 
 /**
  * AnalysisLogHistoryResponse
- * Logs for the runs of an analysis.
+ * Logs for the analysis runs.
  */
 export interface AnalysisLogHistoryResponse {
   /**
@@ -736,6 +737,7 @@ export interface DownstreamHealthCheck {
   message_broker?: HealthCheck | null;
   s3?: HealthCheck | null;
   fhir?: HealthCheck | null;
+  node_ui?: HealthCheck | null;
 }
 
 /**
@@ -1063,6 +1065,8 @@ export interface Node {
   registryProject?: RegistryProject | null;
   /** Clientid */
   clientId: string | null;
+  /** Version */
+  version: string | null;
   /**
    * Createdat
    * @format date-time
@@ -1073,6 +1077,20 @@ export interface Node {
    * @format date-time
    */
   updatedAt: string;
+}
+
+/**
+ * NodeStatusSettings
+ * Settings for the background routine that reports the node's components and their versions to the Hub.
+ *
+ * The Hub marks a node offline after 5 minutes without a report, so the interval is capped well below that.
+ */
+export interface NodeStatusSettings {
+  /**
+   * Interval
+   * @default 60
+   */
+  interval?: number | null;
 }
 
 /** NodeTypeResponse */
@@ -1145,6 +1163,20 @@ export interface Project {
   realmId: string;
   /** Userid */
   userId: string | null;
+}
+
+/** ProjectMetadata */
+export interface ProjectMetadata {
+  /**
+   * Total Size
+   * @min 0
+   */
+  total_size: number;
+  /**
+   * Files Count
+   * @min 0
+   */
+  files_count: number;
 }
 
 /** ProjectNode */
@@ -1840,6 +1872,8 @@ export interface UserSettings {
   kong_cleanup?: KongCleanupSettings | null;
   /** @default {"interval":60,"retention_days":30} */
   service_health?: ServiceHealthSettings | null;
+  /** @default {"interval":60} */
+  node_status?: NodeStatusSettings | null;
 }
 
 /** ValidationError */
@@ -2644,6 +2678,34 @@ export class Api<
         format: "json",
         ...params,
       }),
+
+    /**
+     * @description Returns metadata for the specified project like the total size or count of all files related to that project.
+     *
+     * @tags Storage
+     * @name StorageLocalGetLocalGet
+     * @summary Storage.Local.Get
+     * @request GET:/local
+     * @secure
+     */
+    storageLocalGetLocalGet: (
+      query: {
+        /**
+         * Project Id
+         * UUID of the associated project.
+         */
+        project_id: string;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<ProjectMetadata, void | HTTPValidationError>({
+        path: `/local`,
+        method: "GET",
+        query: query,
+        secure: true,
+        format: "json",
+        ...params,
+      }),
   };
   kong = {
     /**
@@ -3019,7 +3081,7 @@ export class Api<
         end_date?: string | null;
         /**
          * Limit
-         * Maximum number of log lines to return per container, newest first
+         * Max number of log lines to return per container starting with the newest
          * @min 1
          * @max 5000
          * @default 1000
@@ -3092,7 +3154,7 @@ export class Api<
         end_date?: string | null;
         /**
          * Limit
-         * Maximum number of log lines to return per container, newest first
+         * Max number of log lines to return per container starting with the newest
          * @min 1
          * @max 5000
          * @default 1000

@@ -890,6 +890,48 @@
             }
           }
         }
+      },
+      "get": {
+        "tags": ["Storage"],
+        "summary": "Storage.Local.Get",
+        "description": "Returns metadata for the specified project like the total size or count of all files related to that project.",
+        "operationId": "storage_local_get_local_get",
+        "security": [{ "JWT": [] }],
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "anyOf": [
+                { "type": "string", "format": "uuid" },
+                { "type": "string" }
+              ],
+              "description": "UUID of the associated project.",
+              "title": "Project Id"
+            },
+            "description": "UUID of the associated project."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ProjectMetadata" }
+              }
+            }
+          },
+          "404": { "description": "Not found" },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
       }
     },
     "/kong/datastore": {
@@ -1533,11 +1575,11 @@
               "type": "integer",
               "maximum": 5000,
               "minimum": 1,
-              "description": "Maximum number of log lines to return per container, newest first",
+              "description": "Max number of log lines to return per container starting with the newest",
               "default": 1000,
               "title": "Limit"
             },
-            "description": "Maximum number of log lines to return per container, newest first"
+            "description": "Max number of log lines to return per container starting with the newest"
           },
           {
             "name": "offset",
@@ -1632,11 +1674,11 @@
               "type": "integer",
               "maximum": 5000,
               "minimum": 1,
-              "description": "Maximum number of log lines to return per container, newest first",
+              "description": "Max number of log lines to return per container starting with the newest",
               "default": 1000,
               "title": "Limit"
             },
-            "description": "Maximum number of log lines to return per container, newest first"
+            "description": "Max number of log lines to return per container starting with the newest"
           },
           {
             "name": "offset",
@@ -2178,7 +2220,7 @@
         "type": "object",
         "required": ["analysis_id", "runs"],
         "title": "AnalysisLogHistoryResponse",
-        "description": "Logs for the runs of an analysis."
+        "description": "Logs for the analysis runs."
       },
       "AnalysisLogsResponse": {
         "properties": {
@@ -2824,6 +2866,12 @@
               { "$ref": "#/components/schemas/HealthCheck" },
               { "type": "null" }
             ]
+          },
+          "node_ui": {
+            "anyOf": [
+              { "$ref": "#/components/schemas/HealthCheck" },
+              { "type": "null" }
+            ]
           }
         },
         "type": "object",
@@ -3343,6 +3391,10 @@
             ],
             "title": "Clientid"
           },
+          "version": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "title": "Version"
+          },
           "createdAt": {
             "type": "string",
             "format": "date-time",
@@ -3367,10 +3419,27 @@
           "online",
           "registryProjectId",
           "clientId",
+          "version",
           "createdAt",
           "updatedAt"
         ],
         "title": "Node"
+      },
+      "NodeStatusSettings": {
+        "properties": {
+          "interval": {
+            "anyOf": [
+              { "type": "integer", "maximum": 240.0, "exclusiveMinimum": 0.0 },
+              { "type": "null" }
+            ],
+            "title": "Interval",
+            "default": 60
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "NodeStatusSettings",
+        "description": "Settings for the background routine that reports the node's components and their versions to the Hub.\n\nThe Hub marks a node offline after 5 minutes without a report, so the interval is capped well below that."
       },
       "NodeTypeResponse": {
         "properties": {
@@ -3497,6 +3566,23 @@
           "userId"
         ],
         "title": "Project"
+      },
+      "ProjectMetadata": {
+        "properties": {
+          "total_size": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Total Size"
+          },
+          "files_count": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Files Count"
+          }
+        },
+        "type": "object",
+        "required": ["total_size", "files_count"],
+        "title": "ProjectMetadata"
       },
       "ProjectNode": {
         "properties": {
@@ -4422,6 +4508,7 @@
           "Kong",
           "Meta",
           "Node",
+          "Node Status",
           "PodOrc",
           "Storage",
           "IDP",
@@ -4474,6 +4561,13 @@
               { "type": "null" }
             ],
             "default": { "interval": 60, "retention_days": 30 }
+          },
+          "node_status": {
+            "anyOf": [
+              { "$ref": "#/components/schemas/NodeStatusSettings" },
+              { "type": "null" }
+            ],
+            "default": { "interval": 60 }
           }
         },
         "type": "object",
