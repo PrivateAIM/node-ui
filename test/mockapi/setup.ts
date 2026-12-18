@@ -12,6 +12,7 @@ import Column from "primevue/column";
 import Button from "primevue/button";
 import Toast from "primevue/toast";
 import Message from "primevue/message";
+import Skeleton from "primevue/skeleton";
 import Tag from "primevue/tag";
 import Select from "primevue/select";
 import Card from "primevue/card";
@@ -65,6 +66,7 @@ config.global.components = {
   Column,
   Button,
   Message,
+  Skeleton,
   Tag,
   Select,
   Card,

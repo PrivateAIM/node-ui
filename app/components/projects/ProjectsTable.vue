@@ -1,7 +1,9 @@
 <script lang="ts" setup>
 import { FilterMatchMode } from "@primevue/core/api";
 import { useDataStoreRequirement } from "~/composables/useDataStoreRequirement";
-import { useProjects } from "~/composables/useProjects";
+import { type ProjectRow, useProjects } from "~/composables/useProjects";
+import { useProjectStorage } from "~/composables/useProjectStorage";
+import ProjectStorageCell from "~/components/projects/ProjectStorageCell.vue";
 import {
   METER_BUCKETS,
   meterSegments,
@@ -13,8 +15,27 @@ const filters = ref();
 const store = useNodeSettingsStore();
 
 const { nodeType, requireDataStore } = useDataStoreRequirement();
+const { loaded: storageLoaded, loadStorage, storageFor } = useProjectStorage();
 const { projects, status, summariesLoading, truncated, refreshTable } =
   await useProjects();
+
+function loadProjectStorage() {
+  const projectIds = (projects.value ?? []).flatMap(
+    (row) => row.project?.id ?? [],
+  );
+  return loadStorage(projectIds);
+}
+
+async function onRefresh() {
+  await refreshTable();
+  await loadProjectStorage();
+}
+
+// Load storage data after table data is loaded
+loadProjectStorage();
+
+const storageSortField = ((row: ProjectRow) =>
+  storageFor(row.project?.id)?.total_size) as unknown as () => string;
 
 function onCreateDataStore(projectId?: string | null) {
   navigateTo({
@@ -69,7 +90,7 @@ const updateFilters = (filterText: string) => {
         aria-label="Refresh table"
         icon="pi pi-refresh"
         severity="contrast"
-        @click="refreshTable"
+        @click="onRefresh"
       />
     </div>
   </div>
@@ -182,6 +203,21 @@ const updateFilters = (filterText: string) => {
           :required="requireDataStore"
           @createDataStore="onCreateDataStore"
         />
+      </template>
+    </Column>
+    <Column :sortable="storageLoaded" :sortField="storageSortField">
+      <template #header>
+        <span
+          v-tooltip.top="
+            'Size and number of the files in this node\'s local storage'
+          "
+          class="help-text"
+        >
+          <b>Local Storage</b>
+        </span>
+      </template>
+      <template #body="{ data }">
+        <ProjectStorageCell :storage="storageFor(data.project?.id)" />
       </template>
     </Column>
     <Column :sortable="true" dataType="date" field="createdAt.timestamp">

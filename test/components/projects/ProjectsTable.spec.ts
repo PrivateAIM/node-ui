@@ -22,6 +22,10 @@ vi.mock("~/composables/useAPIFetch", () => ({
   getProjectNodes: vi.fn(),
 }));
 
+const hubApi = vi.hoisted(() => vi.fn());
+
+vi.mock("nuxt/app", () => ({ useNuxtApp: () => ({ $hubApi: hubApi }) }));
+
 vi.mock("~/composables/useDataStoreRequirement", () => ({
   useDataStoreRequirement: vi.fn(),
 }));
@@ -116,14 +120,15 @@ describe("ProjectsTable.vue", () => {
     const headerRow = wrapper.findAll("thead tr");
     expect(headerRow.length).toBe(1);
     const headerCols = headerRow[0].findAll("th");
-    expect(headerCols.length).toBe(7);
+    expect(headerCols.length).toBe(8);
     expect(headerCols[0].text()).toBe("Project Name");
     expect(headerCols[1].text()).toBe("Analyses");
     expect(headerCols[2].text()).toBe("Nodes");
     expect(headerCols[3].text()).toBe("Analyses Overview");
     expect(headerCols[4].text()).toBe("Data Store");
-    expect(headerCols[5].text()).toBe("Created On");
-    expect(headerCols[6].text()).toBe("Last Updated");
+    expect(headerCols[5].text()).toBe("Local Storage");
+    expect(headerCols[6].text()).toBe("Created On");
+    expect(headerCols[7].text()).toBe("Last Updated");
 
     // Verify the row's content
     const rowCells = rows[0].findAll("td");
@@ -169,7 +174,7 @@ describe("ProjectsTable.vue", () => {
     await flushPromises();
 
     const headerCols = wrapper.findAll("thead tr")[0].findAll("th");
-    expect(headerCols.length).toBe(6);
+    expect(headerCols.length).toBe(7);
     expect(headerCols.map((col) => col.text())).not.toContain("Data Store");
   });
 
@@ -323,14 +328,116 @@ describe("ProjectsTable.vue", () => {
     await flushPromises();
 
     const headerCols = wrapper.findAll("thead tr")[0].findAll("th");
-    expect(headerCols.length).toBe(8);
-    expect(headerCols[7].text()).toBe("Autostart Analyses");
+    expect(headerCols.length).toBe(9);
+    expect(headerCols[8].text()).toBe("Autostart Analyses");
 
     const toggles = wrapper.findAllComponents({ name: "AutostartToggle" });
     expect(toggles.map((toggle) => toggle.props())).toEqual([
       { projectId: FAKE_PROJECT_ID, projectName: "fake-project" },
       { projectId: SECOND_FAKE_PROJECT_ID, projectName: "second-project" },
     ]);
+  });
+
+  describe("Local storage column", () => {
+    const REFRESH_BUTTON = 'button[aria-label="Refresh table"]';
+
+    function mockStorage(
+      sizes: Record<string, { total_size: number; files_count: number }>,
+    ) {
+      hubApi.mockReset();
+      hubApi.mockImplementation(async (_url, { query }) => {
+        const metadata = sizes[query.project_id];
+        if (!metadata) throw { statusCode: 404 };
+        return metadata;
+      });
+    }
+
+    async function mountTable() {
+      mockProjectNodes(fakeTwoProposalsResp);
+      const wrapper = mount(ProjectsTableTestComponent);
+      await flushPromises();
+      return wrapper;
+    }
+
+    const storageCells = (wrapper) =>
+      wrapper.findAll("tbody tr").map((row) => row.findAll("td")[5]);
+    const storageHeader = (wrapper) => wrapper.findAll("thead th")[5];
+
+    test("Renders the table with skeletons and fills rows in as responses arrive", async () => {
+      const pending = new Map<string, (value: unknown) => void>();
+      hubApi.mockReset();
+      hubApi.mockImplementation(
+        (_url, { query }) =>
+          new Promise((resolve) => pending.set(query.project_id, resolve)),
+      );
+      const wrapper = await mountTable();
+      const skeletons = () =>
+        storageCells(wrapper).map((cell) => cell.find(".p-skeleton").exists());
+
+      expect(wrapper.text()).toContain("fake-project");
+      expect(skeletons()).toEqual([true, true]);
+      expect(
+        wrapper.find(REFRESH_BUTTON).attributes("disabled"),
+      ).toBeUndefined();
+
+      pending.get(FAKE_PROJECT_ID)!({ total_size: 2000, files_count: 2 });
+      await flushPromises();
+
+      expect(skeletons()).toEqual([false, true]);
+      expect(storageCells(wrapper)[0].text()).toContain("2 KB");
+      expect(storageHeader(wrapper).attributes("data-p-sortable-column")).toBe(
+        "false",
+      );
+    });
+
+    test("Shows size and file count, and marks failures as unavailable", async () => {
+      mockStorage({
+        [FAKE_PROJECT_ID]: { total_size: 1_200_000_000, files_count: 1 },
+      });
+      const wrapper = await mountTable();
+
+      const [first, second] = storageCells(wrapper);
+      expect(first.text()).toContain("1.2 GB");
+      expect(first.text()).toMatch(/1 file$/);
+      expect(second.text()).toBe("–");
+    });
+
+    test("Sorts by size once loaded", async () => {
+      mockStorage({
+        [FAKE_PROJECT_ID]: { total_size: 10_000, files_count: 2 },
+        [SECOND_FAKE_PROJECT_ID]: { total_size: 9_000, files_count: 3 },
+      });
+      const wrapper = await mountTable();
+      expect(storageHeader(wrapper).attributes("data-p-sortable-column")).toBe(
+        "true",
+      );
+
+      await storageHeader(wrapper).trigger("click");
+      await flushPromises();
+      expect(storageCells(wrapper)[0].text()).toContain("9 KB");
+
+      await storageHeader(wrapper).trigger("click");
+      await flushPromises();
+      expect(storageCells(wrapper)[0].text()).toContain("10 KB");
+    });
+
+    test("Reloads the sizes on refresh", async () => {
+      mockStorage({
+        [FAKE_PROJECT_ID]: { total_size: 1000, files_count: 2 },
+        [SECOND_FAKE_PROJECT_ID]: { total_size: 1000, files_count: 2 },
+      });
+      const wrapper = await mountTable();
+
+      mockStorage({
+        [FAKE_PROJECT_ID]: { total_size: 5000, files_count: 2 },
+        [SECOND_FAKE_PROJECT_ID]: { total_size: 5000, files_count: 2 },
+      });
+      await wrapper.find(REFRESH_BUTTON).trigger("click");
+      await flushPromises();
+
+      expect(hubApi).toHaveBeenCalledTimes(2);
+      expect(storageCells(wrapper)[0].text()).toContain("5 KB");
+    });
   });
 
   test("No projects returned", async () => {
