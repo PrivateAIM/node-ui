@@ -29,7 +29,11 @@ const monitoringEnabled = computed(
   () => history.value?.monitoring_enabled ?? true,
 );
 const intervalSeconds = computed(() => history.value?.interval_seconds ?? null);
-const services = computed(() => Object.entries(history.value?.services ?? {}));
+const services = computed(() =>
+  Object.entries(history.value?.services ?? {})
+    .filter(([name]) => svcNameMap.has(name))
+    .sort(([a], [b]) => a.localeCompare(b)),
+);
 
 const truncationWarning = computed(() => {
   const interval = history.value?.interval_seconds;
@@ -48,8 +52,7 @@ const truncationWarning = computed(() => {
 const svcNameMap = new Map<string, string>([
   ["fhir", "FHIR Server"],
   ["hub_core", "Hub - Core Service"],
-  ["hub_auth", "Hub - Auth Service"],
-  ["idp", "Internal Keycloak"],
+  ["idp", "Hub - Auth Service (Identity Provider)"],
   ["kong", "Kong Gateway API"],
   ["message_broker", "Message Broker Service"],
   ["po", "Pod Orchestrator"],
