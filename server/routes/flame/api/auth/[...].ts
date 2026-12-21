@@ -86,14 +86,17 @@ function buildProvider() {
           },
         },
         profile(profile: {
-          id: string;
+          // Authup >= 1.0.0-beta.81 answers /userinfo with OpenID Connect
+          // claims: the user id is `sub`. Older releases sent the user record.
+          sub: string;
+          id?: string;
           name: string | undefined;
           first_name: string | undefined;
           last_name: string | undefined;
           display_name: string | undefined;
         }) {
           return {
-            id: profile.id,
+            id: profile.sub ?? profile.id,
             name: profile.name ?? profile.display_name,
           };
         },
